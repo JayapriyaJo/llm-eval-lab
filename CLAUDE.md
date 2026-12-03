@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A portfolio project about **testing AI systems**. Phase 1 (done) is the system under test: a small RAG assistant answering questions about **LedgerLeaf ERP**, a fictional business app. Later phases add evals in `evals/` (planned: retrieval hit-rate in top 3, faithfulness to retrieved pages, "I don't know" refusals for out-of-scope questions, consistency across repeated runs).
+A portfolio project about **testing AI systems**. Phase 1 (done) is the system under test: a small RAG assistant answering questions about **LedgerLeaf ERP**, a fictional business app. Phase 2 (done) adds a golden dataset and evals in `evals/`: retrieval hit@3/hit@1, DeepEval faithfulness and answer relevancy, and "I don't know" refusals. Not yet measured: correctness against `expected_answer`, consistency across repeated runs.
 
 ## Commands
 
@@ -18,7 +18,14 @@ cp .env.example .env          # add ANTHROPIC_API_KEY
 python -m src.ask "How do I reset my password?"   # run the assistant (calls the API)
 pytest -q                                          # smoke tests, no API key / network needed
 pytest tests/test_retriever.py::test_returns_top_k_sorted   # single test
+
+python -m evals.retrieval_eval                     # free retrieval eval
+pytest -m eval --limit 2 -v                        # paid trial (~$0.003): first 2 per eval group
+pytest -m eval -v                                  # paid full run (~$0.04)
+pytest -m eval -v -k "ans-07"                      # one golden question
 ```
+
+`pytest.ini` sets `addopts = -m "not eval" -p no:deepeval`, so plain `pytest` never calls the API. Run the `--limit` trial and state the cost before any full paid run.
 
 Run modules with `python -m src.<name>` from the repo root; imports are absolute (`from src.config import ...`).
 
@@ -32,7 +39,14 @@ Pipeline: question → `Retriever.search` (TF-IDF + cosine similarity over `data
 - Retrieval is deterministic (documents sorted by file name; ties keep file order). The model (`claude-haiku-5-5`) does not accept `temperature`, so generated answers can vary between runs. Don't add a temperature parameter.
 - `data/docs/` is both the knowledge base and the ground truth for evals. Doc `doc_id` is the file name, and it is what gets cited as a source. `tests/test_retriever.py` asserts there are exactly 10 docs, so adding or removing a page means updating that test.
 
+Evals (`evals/`):
+- `golden_v1.jsonl` is the answer key; `evals/dataset.py` owns loading, the version string and `save_results` (files go to `evals/results/<date>_<dataset>_<eval>[_limitN].json`). Every expected answer must be backed by a sentence in `data/docs/`, including qualifiers (e.g. rules administrators *can* add are not defaults). Meaning-changing edits mean a new dataset version.
+- `evals/conftest.py` turns each golden row into a test (`judged_row` / `refusal_row` via `pytest_generate_tests`), caches one RAG answer per question across metrics, and writes results plus a cost summary at session end. `--limit` is registered in the root `conftest.py` because options in subfolder conftests load too late.
+- `evals/judge.py`: `ClaudeJudge` (DeepEval judge on `claude-haiku-5-5`, effort low, returns text that DeepEval parses as JSON) and `CountingClient`, which wraps the Anthropic client to add up `usage` for cost. The assistant is measured through `answer_question(..., client=CountingClient(...))`, so `src/` stays unchanged.
+- Metrics are built with `eval_mode="llm"` and `async_mode=False`; `DEEPEVAL_TELEMETRY_OPT_OUT` is set before importing DeepEval.
+
 ## Conventions
 
 - The API key is read only from the environment by the Anthropic SDK. Code checks that it exists but never prints or logs its value; `.env` is git-ignored.
 - Code comments explain concepts in plain language (e.g. what TF-IDF is), because this is a learning/portfolio repo. Keep that style.
+- No attribution lines (Co-Authored-By, "Generated with") in commits or PR bodies. Work goes on a branch, and the user merges the PR.

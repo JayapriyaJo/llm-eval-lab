@@ -1,9 +1,35 @@
 # Evals
 
-Placeholder for later phases. Evals will run the assistant against questions with
-known answers (from `data/docs/`) and measure quality, e.g.:
+Evals run the assistant against questions with known answers and measure its quality.
+Commands, results and findings are in the main [README](../README.md#evals).
 
-- Retrieval: does the right page appear in the top 3?
-- Faithfulness: is the answer supported by the retrieved pages?
-- Refusal: does it say "I don't know" for out-of-scope questions?
-- Consistency: how much do answers vary across repeated runs?
+## Files
+
+| File | What it is |
+|------|------------|
+| `golden_v1.jsonl` | The answer key: 30 questions, one JSON object per line |
+| `dataset.py` | Loads the dataset, selects rows by category, saves results |
+| `retrieval_eval.py` | Free retrieval eval (hit@3 and hit@1) |
+| `test_deepeval.py` | Paid evals: faithfulness, answer relevancy, refusal |
+| `judge.py` | Claude Haiku 5.5 as DeepEval's judge, plus a token/cost counter |
+| `conftest.py` | Pytest fixtures, one test per question, cost summary, saves results |
+| `results/` | One JSON per run: `<date>_<dataset>_<eval>[_limitN].json` |
+
+## Golden dataset format
+
+```json
+{"id": "ans-01", "question": "...", "expected_answer": "...", "expected_source": ["password-reset.md"], "category": "answerable"}
+```
+
+- `expected_source` is always a list: one page, two for `multi-page`, empty for `unanswerable`.
+- Categories: `answerable` (18), `unanswerable` (6, expected answer "I don't know"),
+  `paraphrase` (3, different words from the docs), `multi-page` (3, facts from two pages).
+- Every expected answer must be backed by a sentence in `data/docs/`. Where the docs say a rule
+  is optional ("Administrators can add..."), the expected answer says so too.
+- Changing the dataset in a way that changes its meaning means a new version (`golden_v2.jsonl`),
+  so old results stay comparable. `tests/test_golden_dataset.py` checks its structure for free.
+
+## Ideas for next phases
+
+- Correctness: compare answers with `expected_answer` (not measured yet).
+- Consistency: how much answers vary across repeated runs (the model has no `temperature`).
