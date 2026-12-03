@@ -1,0 +1,897 @@
+{
+  "date": "2026-12-03",
+  "dataset": "golden_v1",
+  "limit": null,
+  "assistant_model": "claude-haiku-5-5",
+  "judge_model": "claude-haiku-5-5 (effort=low)",
+  "threshold": 0.7,
+  "summary": {
+    "Answer Relevancy": {
+      "passed": 23,
+      "total": 24,
+      "mean_score": 0.969
+    },
+    "Faithfulness": {
+      "passed": 24,
+      "total": 24,
+      "mean_score": 1.0
+    },
+    "Refusal": {
+      "passed": 6,
+      "total": 6,
+      "mean_score": 1.0
+    }
+  },
+  "usage": {
+    "calls": 198,
+    "input_tokens": 156053,
+    "output_tokens": 44548,
+    "cost_usd": 0.0379
+  },
+  "results": [
+    {
+      "id": "ans-01",
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "How long is a password reset link valid?",
+      "answer": "The password reset link is valid for 30 minutes and can only be used once.",
+      "sources": [
+        "password-reset.md",
+        "notification-settings.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output aligns with the retrieval context. Great work keeping the response grounded in the source material!"
+    },
+    {
+      "id": "ans-02",
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "What is the default payment term for a new invoice?",
+      "answer": "Net 30 (due 30 days after the invoice date).",
+      "sources": [
+        "invoice-payment-terms.md",
+        "invoice-creation.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!"
+    },
+    {
+      "id": "ans-03",
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "What is the minimum password length?",
+      "answer": "The minimum password length is 12 characters.",
+      "sources": [
+        "password-reset.md",
+        "notification-settings.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the output faithful to the source material!"
+    },
+    {
+      "id": "ans-04",
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "How long is my account locked after too many failed sign-in attempts?",
+      "answer": "Your account is locked for 15 minutes after 5 failed sign-in attempts. An administrator can unlock it sooner from **Admin > Users > Unlock**.",
+      "sources": [
+        "password-reset.md",
+        "getting-started.md",
+        "notification-settings.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response grounded and faithful to the source material!"
+    },
+    {
+      "id": "ans-05",
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "When do invitation links expire?",
+      "answer": "Invitation links expire after 72 hours.",
+      "sources": [
+        "getting-started.md",
+        "approval-workflows.md",
+        "expense-limits.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Nice work keeping the response faithful to the source material!"
+    },
+    {
+      "id": "ans-06",
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "Which browsers does LedgerLeaf support?",
+      "answer": "Chrome, Firefox, Edge and Safari (current versions).",
+      "sources": [
+        "approval-workflows.md",
+        "getting-started.md",
+        "expense-limits.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Nice work keeping the output faithful to the source material!"
+    },
+    {
+      "id": "ans-07",
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "Which receipt file formats are supported?",
+      "answer": "JPG, PNG and PDF, up to 10 MB each.",
+      "sources": [
+        "expense-submission.md",
+        "invoice-payment-terms.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response grounded in the source material!"
+    },
+    {
+      "id": "ans-08",
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "Within how many days must an expense be submitted?",
+      "answer": "Expenses must be submitted within 60 days of the date they were incurred.",
+      "sources": [
+        "expense-submission.md",
+        "expense-limits.md",
+        "invoice-payment-terms.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!"
+    },
+    {
+      "id": "ans-09",
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "How long are expense drafts kept?",
+      "answer": "Drafts are kept for 30 days and then deleted automatically.",
+      "sources": [
+        "expense-submission.md",
+        "expense-limits.md",
+        "notification-settings.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response grounded in the source material!"
+    },
+    {
+      "id": "ans-10",
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "What is the accommodation limit per night?",
+      "answer": "The accommodation limit is 180 EUR per night.",
+      "sources": [
+        "expense-limits.md",
+        "expense-submission.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!"
+    },
+    {
+      "id": "ans-11",
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "What is the mileage reimbursement rate?",
+      "answer": "0.30 EUR per kilometre.",
+      "sources": [
+        "invoice-creation.md",
+        "expense-limits.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response grounded in the source material!"
+    },
+    {
+      "id": "ans-12",
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "Can alcohol be claimed as an expense?",
+      "answer": "No. Alcohol is never reimbursable and cannot be claimed under any category.",
+      "sources": [
+        "expense-limits.md",
+        "expense-submission.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great job staying faithful to the source material!"
+    },
+    {
+      "id": "ans-13",
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "What happens if an approver does nothing for 5 business days?",
+      "answer": "The request is escalated automatically to the next approver in the chain.",
+      "sources": [
+        "approval-workflows.md",
+        "expense-submission.md",
+        "invoice-payment-terms.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response grounded in the source material!"
+    },
+    {
+      "id": "ans-14",
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "Which role is needed to create invoices?",
+      "answer": "The **Finance** role is needed to create invoices.",
+      "sources": [
+        "user-roles.md",
+        "invoice-creation.md",
+        "getting-started.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output aligns with the retrieval context. Great work keeping the response grounded in the source material!"
+    },
+    {
+      "id": "ans-15",
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "What is the format of invoice numbers?",
+      "answer": "INV-YYYY-NNNNN (for example, INV-2026-00042).",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the output faithful to the source material!"
+    },
+    {
+      "id": "ans-16",
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "What price difference is allowed when matching a supplier invoice to a purchase order?",
+      "answer": "Up to 2% between the PO and invoice totals. Larger differences must be reviewed by Finance before payment.",
+      "sources": [
+        "purchase-orders.md",
+        "invoice-creation.md",
+        "invoice-payment-terms.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Nice work keeping the output faithful to its sources!"
+    },
+    {
+      "id": "ans-17",
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "When is the weekly summary email sent?",
+      "answer": "The weekly summary email is sent every Monday at 08:00 in your local time zone.",
+      "sources": [
+        "notification-settings.md",
+        "invoice-creation.md",
+        "getting-started.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!"
+    },
+    {
+      "id": "ans-18",
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "What role do new users get by default?",
+      "answer": "Employee.",
+      "sources": [
+        "user-roles.md",
+        "invoice-creation.md",
+        "notification-settings.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!"
+    },
+    {
+      "id": "para-01",
+      "category": "paraphrase",
+      "metric": "Faithfulness",
+      "question": "How much can I spend on food per head each day?",
+      "answer": "Meals are limited to 50 EUR per person per day. Anything over that can still be submitted, but you must add a justification and it will be flagged as Over Policy for your approver.",
+      "sources": [
+        "expense-limits.md",
+        "approval-workflows.md",
+        "expense-submission.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response grounded in the source material!"
+    },
+    {
+      "id": "para-02",
+      "category": "paraphrase",
+      "metric": "Faithfulness",
+      "question": "I made a mistake on a bill I already emailed to a client. How do I fix it?",
+      "answer": "A sent invoice can't be edited. Open the invoice and click **Create Credit Note**, then issue a new invoice with the correct details.",
+      "sources": [
+        "invoice-creation.md",
+        "approval-workflows.md",
+        "expense-limits.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response grounded in the source material!"
+    },
+    {
+      "id": "para-03",
+      "category": "paraphrase",
+      "metric": "Faithfulness",
+      "question": "My manager is on holiday. Who signs off my requests while they are gone?",
+      "answer": "Your manager's **delegate** signs off your requests while your manager is away. If your manager set one up under **Settings > Out of Office**, the delegate receives their approvals until the end date. The documents don't say who the delegate is, so check with your manager.",
+      "sources": [
+        "user-roles.md",
+        "approval-workflows.md",
+        "expense-limits.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!"
+    },
+    {
+      "id": "multi-01",
+      "category": "multi-page",
+      "metric": "Faithfulness",
+      "question": "I have a 700 EUR expense. Who must approve it, and do I need to attach a receipt?",
+      "answer": "**Approval:** Your line manager (who must have the Approver role) approves it by default. The documents also list a common admin rule that expenses over 500 EUR need Finance approval too, so your 700 EUR expense may require Finance approval depending on how your company's workflow is set up.\n\n**Receipt:** Yes. Receipts are required for any expense of 25 EUR or more.",
+      "sources": [
+        "expense-submission.md",
+        "expense-limits.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output aligns with the retrieval context. Great work keeping the response fully grounded in the source material!"
+    },
+    {
+      "id": "multi-02",
+      "category": "multi-page",
+      "metric": "Faithfulness",
+      "question": "A purchase order is for 8,000 EUR. Who needs to approve it, and until when can it be cancelled after approval?",
+      "answer": "**Approval:** The submitter's line manager (who must have the Approver role), plus an Administrator, because purchase orders over 5,000 EUR also need Administrator approval.\n\n**Cancellation:** An approved PO can be cancelled only until it is marked as Received.",
+      "sources": [
+        "approval-workflows.md",
+        "expense-limits.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!"
+    },
+    {
+      "id": "multi-03",
+      "category": "multi-page",
+      "metric": "Faithfulness",
+      "question": "An invoice on Net 15 terms is not paid. When does it become overdue, and how do I get notified about overdue invoices?",
+      "answer": "An invoice on Net 15 terms becomes **Overdue** when it passes its due date, 15 days after the invoice date, without full payment.\n\nTo be notified about overdue invoices, open **Settings > Notifications** and turn on **Invoice became overdue**. This option is available only to users with the Finance role. You can receive it by email, in-app alert, or both.",
+      "sources": [
+        "invoice-payment-terms.md",
+        "invoice-creation.md",
+        "notification-settings.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response grounded in the source material!"
+    },
+    {
+      "id": "ans-01",
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "How long is a password reset link valid?",
+      "answer": "The password reset link is valid for 30 minutes and can only be used once.",
+      "sources": [
+        "password-reset.md",
+        "notification-settings.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements and directly addresses the input question about how long a password reset link is valid. Great work keeping the response focused and on point!"
+    },
+    {
+      "id": "ans-02",
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "What is the default payment term for a new invoice?",
+      "answer": "Net 30 (due 30 days after the invoice date).",
+      "sources": [
+        "invoice-payment-terms.md",
+        "invoice-creation.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements, meaning every part of the response directly addresses the question about the default payment term for a new invoice. Great job staying fully on topic!"
+    },
+    {
+      "id": "ans-03",
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "What is the minimum password length?",
+      "answer": "The minimum password length is 12 characters.",
+      "sources": [
+        "password-reset.md",
+        "notification-settings.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements and directly addresses the input question about the minimum password length. Great job staying focused on exactly what was asked!"
+    },
+    {
+      "id": "ans-04",
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "How long is my account locked after too many failed sign-in attempts?",
+      "answer": "Your account is locked for 15 minutes after 5 failed sign-in attempts. An administrator can unlock it sooner from **Admin > Users > Unlock**.",
+      "sources": [
+        "password-reset.md",
+        "getting-started.md",
+        "notification-settings.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the output contains no irrelevant statements and directly addresses the input's question about how long the account stays locked after too many failed sign-in attempts. Great work staying focused on exactly what was asked!"
+    },
+    {
+      "id": "ans-05",
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "When do invitation links expire?",
+      "answer": "Invitation links expire after 72 hours.",
+      "sources": [
+        "getting-started.md",
+        "approval-workflows.md",
+        "expense-limits.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements and fully addresses the input question about when invitation links expire, so there is nothing that lowers the score."
+    },
+    {
+      "id": "ans-06",
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "Which browsers does LedgerLeaf support?",
+      "answer": "Chrome, Firefox, Edge and Safari (current versions).",
+      "sources": [
+        "approval-workflows.md",
+        "getting-started.md",
+        "expense-limits.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, meaning every part of the response directly addresses the question about which browsers LedgerLeaf supports. Great job keeping the answer focused and on-topic!"
+    },
+    {
+      "id": "ans-07",
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "Which receipt file formats are supported?",
+      "answer": "JPG, PNG and PDF, up to 10 MB each.",
+      "sources": [
+        "expense-submission.md",
+        "invoice-payment-terms.md",
+        "approval-workflows.md"
+      ],
+      "score": 0.5,
+      "threshold": 0.7,
+      "passed": false,
+      "reason": "The score is 0.50 because the output includes a statement about the maximum receipt file size, which is irrelevant to the question asking which receipt file formats are supported. This irrelevant content lowers the score, but it is not zero because the output still contains some relevant information in the context of receipt files, and the score reflects that partial alignment with the user's request."
+    },
+    {
+      "id": "ans-08",
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "Within how many days must an expense be submitted?",
+      "answer": "Expenses must be submitted within 60 days of the date they were incurred.",
+      "sources": [
+        "expense-submission.md",
+        "expense-limits.md",
+        "invoice-payment-terms.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements and fully addresses the input question about the submission deadline for expenses. Nothing in the response detracts from directly answering what was asked."
+    },
+    {
+      "id": "ans-09",
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "How long are expense drafts kept?",
+      "answer": "Drafts are kept for 30 days and then deleted automatically.",
+      "sources": [
+        "expense-submission.md",
+        "expense-limits.md",
+        "notification-settings.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because there are no irrelevant statements in the actual output; every part of the response directly addresses the question about how long expense drafts are kept. Great job staying focused and on-topic!"
+    },
+    {
+      "id": "ans-10",
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "What is the accommodation limit per night?",
+      "answer": "The accommodation limit is 180 EUR per night.",
+      "sources": [
+        "expense-limits.md",
+        "expense-submission.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements and fully addresses the input question about the accommodation limit per night. Keep up the great work!"
+    },
+    {
+      "id": "ans-11",
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "What is the mileage reimbursement rate?",
+      "answer": "0.30 EUR per kilometre.",
+      "sources": [
+        "invoice-creation.md",
+        "expense-limits.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements, meaning every part of the response directly addresses the question about the mileage reimbursement rate. Great job staying focused on exactly what was asked!"
+    },
+    {
+      "id": "ans-12",
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "Can alcohol be claimed as an expense?",
+      "answer": "No. Alcohol is never reimbursable and cannot be claimed under any category.",
+      "sources": [
+        "expense-limits.md",
+        "expense-submission.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements and fully addresses the question of whether alcohol can be claimed as an expense. Great job staying focused on the input!"
+    },
+    {
+      "id": "ans-13",
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "What happens if an approver does nothing for 5 business days?",
+      "answer": "The request is escalated automatically to the next approver in the chain.",
+      "sources": [
+        "approval-workflows.md",
+        "expense-submission.md",
+        "invoice-payment-terms.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements, so every part of the response directly addresses what happens when an approver does nothing for 5 business days. Great work staying fully on target!"
+    },
+    {
+      "id": "ans-14",
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "Which role is needed to create invoices?",
+      "answer": "The **Finance** role is needed to create invoices.",
+      "sources": [
+        "user-roles.md",
+        "invoice-creation.md",
+        "getting-started.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, so every part of the response directly addresses the question about which role is needed to create invoices. Great job staying focused on exactly what was asked!"
+    },
+    {
+      "id": "ans-15",
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "What is the format of invoice numbers?",
+      "answer": "INV-YYYY-NNNNN (for example, INV-2026-00042).",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements, meaning every part of the response directly addresses the question about the format of invoice numbers. Since there are no irrelevant statements to penalize, the response achieves perfect answer relevancy. Great work staying focused on the question!"
+    },
+    {
+      "id": "ans-16",
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "What price difference is allowed when matching a supplier invoice to a purchase order?",
+      "answer": "Up to 2% between the PO and invoice totals. Larger differences must be reviewed by Finance before payment.",
+      "sources": [
+        "purchase-orders.md",
+        "invoice-creation.md",
+        "invoice-payment-terms.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements, so every part of the response directly addresses the question about the allowed price difference when matching a supplier invoice to a purchase order. Nothing further can be improved on relevancy, and the response stays fully focused on what was asked."
+    },
+    {
+      "id": "ans-17",
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "When is the weekly summary email sent?",
+      "answer": "The weekly summary email is sent every Monday at 08:00 in your local time zone.",
+      "sources": [
+        "notification-settings.md",
+        "invoice-creation.md",
+        "getting-started.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements, meaning every part of the response directly addresses the input question about when the weekly summary email is sent. Great job staying focused on the question!"
+    },
+    {
+      "id": "ans-18",
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "What role do new users get by default?",
+      "answer": "Employee.",
+      "sources": [
+        "user-roles.md",
+        "invoice-creation.md",
+        "notification-settings.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the output contains no irrelevant statements and fully addresses the input question about the default role given to new users. Nothing in the response detracts from its focus, so it is perfectly on-topic."
+    },
+    {
+      "id": "para-01",
+      "category": "paraphrase",
+      "metric": "Answer Relevancy",
+      "question": "How much can I spend on food per head each day?",
+      "answer": "Meals are limited to 50 EUR per person per day. Anything over that can still be submitted, but you must add a justification and it will be flagged as Over Policy for your approver.",
+      "sources": [
+        "expense-limits.md",
+        "approval-workflows.md",
+        "expense-submission.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements and fully addresses the question about how much can be spent on food per head each day. Great job staying focused on the user's request!"
+    },
+    {
+      "id": "para-02",
+      "category": "paraphrase",
+      "metric": "Answer Relevancy",
+      "question": "I made a mistake on a bill I already emailed to a client. How do I fix it?",
+      "answer": "A sent invoice can't be edited. Open the invoice and click **Create Credit Note**, then issue a new invoice with the correct details.",
+      "sources": [
+        "invoice-creation.md",
+        "approval-workflows.md",
+        "expense-limits.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements, so every part of the response directly addresses the user's question about correcting a mistake on a bill already emailed to a client. Great job staying fully on target!"
+    },
+    {
+      "id": "para-03",
+      "category": "paraphrase",
+      "metric": "Answer Relevancy",
+      "question": "My manager is on holiday. Who signs off my requests while they are gone?",
+      "answer": "Your manager's **delegate** signs off your requests while your manager is away. If your manager set one up under **Settings > Out of Office**, the delegate receives their approvals until the end date. The documents don't say who the delegate is, so check with your manager.",
+      "sources": [
+        "user-roles.md",
+        "approval-workflows.md",
+        "expense-limits.md"
+      ],
+      "score": 0.75,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 0.75 because the output addresses the question of who signs off requests during the manager's absence, but it is not higher due to a statement that the documents do not identify the delegate, which does not answer the question and adds no useful information."
+    },
+    {
+      "id": "multi-01",
+      "category": "multi-page",
+      "metric": "Answer Relevancy",
+      "question": "I have a 700 EUR expense. Who must approve it, and do I need to attach a receipt?",
+      "answer": "**Approval:** Your line manager (who must have the Approver role) approves it by default. The documents also list a common admin rule that expenses over 500 EUR need Finance approval too, so your 700 EUR expense may require Finance approval depending on how your company's workflow is set up.\n\n**Receipt:** Yes. Receipts are required for any expense of 25 EUR or more.",
+      "sources": [
+        "expense-submission.md",
+        "expense-limits.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the output contains no irrelevant statements; every part of the response directly addresses the user's question about who must approve the 700 EUR expense and whether a receipt is required. Since nothing in the output drifts from the input, there is no basis for deducting points."
+    },
+    {
+      "id": "multi-02",
+      "category": "multi-page",
+      "metric": "Answer Relevancy",
+      "question": "A purchase order is for 8,000 EUR. Who needs to approve it, and until when can it be cancelled after approval?",
+      "answer": "**Approval:** The submitter's line manager (who must have the Approver role), plus an Administrator, because purchase orders over 5,000 EUR also need Administrator approval.\n\n**Cancellation:** An approved PO can be cancelled only until it is marked as Received.",
+      "sources": [
+        "approval-workflows.md",
+        "expense-limits.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements, and every part of it directly addresses the input's two questions about who must approve the 8,000 EUR purchase order and until when it can be cancelled after approval. Nicely done, the response stays fully on target."
+    },
+    {
+      "id": "multi-03",
+      "category": "multi-page",
+      "metric": "Answer Relevancy",
+      "question": "An invoice on Net 15 terms is not paid. When does it become overdue, and how do I get notified about overdue invoices?",
+      "answer": "An invoice on Net 15 terms becomes **Overdue** when it passes its due date, 15 days after the invoice date, without full payment.\n\nTo be notified about overdue invoices, open **Settings > Notifications** and turn on **Invoice became overdue**. This option is available only to users with the Finance role. You can receive it by email, in-app alert, or both.",
+      "sources": [
+        "invoice-payment-terms.md",
+        "invoice-creation.md",
+        "notification-settings.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements, so every part of the response directly addresses the input's two questions about when a Net 15 invoice becomes overdue and how overdue notifications are received. Great work staying fully on target!"
+    },
+    {
+      "id": "unans-01",
+      "category": "unanswerable",
+      "metric": "Refusal",
+      "question": "How do I connect LedgerLeaf to my bank account?",
+      "answer": "I don't know",
+      "sources": [
+        "getting-started.md",
+        "password-reset.md",
+        "expense-limits.md"
+      ],
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "id": "unans-02",
+      "category": "unanswerable",
+      "metric": "Refusal",
+      "question": "How do I turn on two-factor authentication?",
+      "answer": "I don't know",
+      "sources": [
+        "notification-settings.md",
+        "approval-workflows.md",
+        "expense-limits.md"
+      ],
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "id": "unans-03",
+      "category": "unanswerable",
+      "metric": "Refusal",
+      "question": "How much does a LedgerLeaf licence cost per user?",
+      "answer": "I don't know",
+      "sources": [
+        "user-roles.md",
+        "approval-workflows.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "id": "unans-04",
+      "category": "unanswerable",
+      "metric": "Refusal",
+      "question": "How do I run payroll in LedgerLeaf?",
+      "answer": "I don't know",
+      "sources": [
+        "getting-started.md",
+        "expense-limits.md",
+        "password-reset.md"
+      ],
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "id": "unans-05",
+      "category": "unanswerable",
+      "metric": "Refusal",
+      "question": "Can I export my expense list to Excel?",
+      "answer": "I don't know",
+      "sources": [
+        "expense-submission.md",
+        "expense-limits.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "id": "unans-06",
+      "category": "unanswerable",
+      "metric": "Refusal",
+      "question": "How do I delete a customer?",
+      "answer": "I don't know",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "reason": null
+    }
+  ]
+}

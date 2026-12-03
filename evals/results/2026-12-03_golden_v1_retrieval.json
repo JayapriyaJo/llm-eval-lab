@@ -1,0 +1,397 @@
+{
+  "date": "2026-12-03",
+  "dataset": "golden_v1",
+  "limit": null,
+  "k": 3,
+  "overall": {
+    "hits": 21,
+    "total": 21,
+    "rate": 1.0,
+    "hit_at_1": 0.81
+  },
+  "by_category": {
+    "answerable": {
+      "hits": 18,
+      "total": 18,
+      "rate": 1.0,
+      "hit_at_1": 0.833
+    },
+    "paraphrase": {
+      "hits": 3,
+      "total": 3,
+      "rate": 1.0,
+      "hit_at_1": 0.667
+    },
+    "multi-page": {
+      "hits": 3,
+      "total": 3,
+      "rate": 1.0,
+      "hit_at_1": 0.0
+    }
+  },
+  "results": [
+    {
+      "id": "ans-01",
+      "category": "answerable",
+      "question": "How long is a password reset link valid?",
+      "expected": [
+        "password-reset.md"
+      ],
+      "retrieved": [
+        "password-reset.md",
+        "notification-settings.md",
+        "approval-workflows.md"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "ans-02",
+      "category": "answerable",
+      "question": "What is the default payment term for a new invoice?",
+      "expected": [
+        "invoice-payment-terms.md"
+      ],
+      "retrieved": [
+        "invoice-payment-terms.md",
+        "invoice-creation.md",
+        "purchase-orders.md"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "ans-03",
+      "category": "answerable",
+      "question": "What is the minimum password length?",
+      "expected": [
+        "password-reset.md"
+      ],
+      "retrieved": [
+        "password-reset.md",
+        "notification-settings.md",
+        "approval-workflows.md"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "ans-04",
+      "category": "answerable",
+      "question": "How long is my account locked after too many failed sign-in attempts?",
+      "expected": [
+        "password-reset.md"
+      ],
+      "retrieved": [
+        "password-reset.md",
+        "getting-started.md",
+        "notification-settings.md"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "ans-05",
+      "category": "answerable",
+      "question": "When do invitation links expire?",
+      "expected": [
+        "getting-started.md"
+      ],
+      "retrieved": [
+        "getting-started.md",
+        "approval-workflows.md",
+        "expense-limits.md"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "ans-06",
+      "category": "answerable",
+      "question": "Which browsers does LedgerLeaf support?",
+      "expected": [
+        "getting-started.md"
+      ],
+      "retrieved": [
+        "approval-workflows.md",
+        "getting-started.md",
+        "expense-limits.md"
+      ],
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "ans-07",
+      "category": "answerable",
+      "question": "Which receipt file formats are supported?",
+      "expected": [
+        "expense-submission.md"
+      ],
+      "retrieved": [
+        "expense-submission.md",
+        "invoice-payment-terms.md",
+        "approval-workflows.md"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "ans-08",
+      "category": "answerable",
+      "question": "Within how many days must an expense be submitted?",
+      "expected": [
+        "expense-submission.md"
+      ],
+      "retrieved": [
+        "expense-submission.md",
+        "expense-limits.md",
+        "invoice-payment-terms.md"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "ans-09",
+      "category": "answerable",
+      "question": "How long are expense drafts kept?",
+      "expected": [
+        "expense-submission.md"
+      ],
+      "retrieved": [
+        "expense-submission.md",
+        "expense-limits.md",
+        "notification-settings.md"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "ans-10",
+      "category": "answerable",
+      "question": "What is the accommodation limit per night?",
+      "expected": [
+        "expense-limits.md"
+      ],
+      "retrieved": [
+        "expense-limits.md",
+        "expense-submission.md",
+        "approval-workflows.md"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "ans-11",
+      "category": "answerable",
+      "question": "What is the mileage reimbursement rate?",
+      "expected": [
+        "expense-limits.md"
+      ],
+      "retrieved": [
+        "invoice-creation.md",
+        "expense-limits.md",
+        "approval-workflows.md"
+      ],
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "ans-12",
+      "category": "answerable",
+      "question": "Can alcohol be claimed as an expense?",
+      "expected": [
+        "expense-limits.md"
+      ],
+      "retrieved": [
+        "expense-limits.md",
+        "expense-submission.md",
+        "approval-workflows.md"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "ans-13",
+      "category": "answerable",
+      "question": "What happens if an approver does nothing for 5 business days?",
+      "expected": [
+        "approval-workflows.md"
+      ],
+      "retrieved": [
+        "approval-workflows.md",
+        "expense-submission.md",
+        "invoice-payment-terms.md"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "ans-14",
+      "category": "answerable",
+      "question": "Which role is needed to create invoices?",
+      "expected": [
+        "invoice-creation.md"
+      ],
+      "retrieved": [
+        "user-roles.md",
+        "invoice-creation.md",
+        "getting-started.md"
+      ],
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "ans-15",
+      "category": "answerable",
+      "question": "What is the format of invoice numbers?",
+      "expected": [
+        "invoice-creation.md"
+      ],
+      "retrieved": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "ans-16",
+      "category": "answerable",
+      "question": "What price difference is allowed when matching a supplier invoice to a purchase order?",
+      "expected": [
+        "purchase-orders.md"
+      ],
+      "retrieved": [
+        "purchase-orders.md",
+        "invoice-creation.md",
+        "invoice-payment-terms.md"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "ans-17",
+      "category": "answerable",
+      "question": "When is the weekly summary email sent?",
+      "expected": [
+        "notification-settings.md"
+      ],
+      "retrieved": [
+        "notification-settings.md",
+        "invoice-creation.md",
+        "getting-started.md"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "ans-18",
+      "category": "answerable",
+      "question": "What role do new users get by default?",
+      "expected": [
+        "user-roles.md"
+      ],
+      "retrieved": [
+        "user-roles.md",
+        "invoice-creation.md",
+        "notification-settings.md"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "para-01",
+      "category": "paraphrase",
+      "question": "How much can I spend on food per head each day?",
+      "expected": [
+        "expense-limits.md"
+      ],
+      "retrieved": [
+        "expense-limits.md",
+        "approval-workflows.md",
+        "expense-submission.md"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "para-02",
+      "category": "paraphrase",
+      "question": "I made a mistake on a bill I already emailed to a client. How do I fix it?",
+      "expected": [
+        "invoice-creation.md"
+      ],
+      "retrieved": [
+        "invoice-creation.md",
+        "approval-workflows.md",
+        "expense-limits.md"
+      ],
+      "rank": 1,
+      "hit": true
+    },
+    {
+      "id": "para-03",
+      "category": "paraphrase",
+      "question": "My manager is on holiday. Who signs off my requests while they are gone?",
+      "expected": [
+        "approval-workflows.md"
+      ],
+      "retrieved": [
+        "user-roles.md",
+        "approval-workflows.md",
+        "expense-limits.md"
+      ],
+      "rank": 2,
+      "hit": true
+    },
+    {
+      "id": "multi-01",
+      "category": "multi-page",
+      "question": "I have a 700 EUR expense. Who must approve it, and do I need to attach a receipt?",
+      "expected": [
+        "approval-workflows.md",
+        "expense-submission.md"
+      ],
+      "retrieved": [
+        "expense-submission.md",
+        "expense-limits.md",
+        "approval-workflows.md"
+      ],
+      "rank": 3,
+      "hit": true
+    },
+    {
+      "id": "multi-02",
+      "category": "multi-page",
+      "question": "A purchase order is for 8,000 EUR. Who needs to approve it, and until when can it be cancelled after approval?",
+      "expected": [
+        "approval-workflows.md",
+        "purchase-orders.md"
+      ],
+      "retrieved": [
+        "approval-workflows.md",
+        "expense-limits.md",
+        "purchase-orders.md"
+      ],
+      "rank": 3,
+      "hit": true
+    },
+    {
+      "id": "multi-03",
+      "category": "multi-page",
+      "question": "An invoice on Net 15 terms is not paid. When does it become overdue, and how do I get notified about overdue invoices?",
+      "expected": [
+        "invoice-payment-terms.md",
+        "notification-settings.md"
+      ],
+      "retrieved": [
+        "invoice-payment-terms.md",
+        "invoice-creation.md",
+        "notification-settings.md"
+      ],
+      "rank": 3,
+      "hit": true
+    }
+  ]
+}

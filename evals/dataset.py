@@ -1,0 +1,45 @@
+"""Load the golden dataset and save eval results.
+
+The golden dataset is the answer key: questions with a known correct answer and
+the help page(s) that answer comes from. Every eval reads it through here, so
+all evals agree on what "the dataset" and "version" mean.
+"""
+
+import json
+from datetime import date
+from pathlib import Path
+
+from src.config import PROJECT_ROOT
+
+DATASET_VERSION = "golden_v1"
+DATASET_PATH = PROJECT_ROOT / "evals" / f"{DATASET_VERSION}.jsonl"
+RESULTS_DIR = PROJECT_ROOT / "evals" / "results"
+
+CATEGORIES = ("answerable", "unanswerable", "paraphrase", "multi-page")
+REQUIRED_FIELDS = ("id", "question", "expected_answer", "expected_source", "category")
+
+
+def load_golden(path: Path = DATASET_PATH) -> list[dict]:
+    """Read one JSON object per line (JSONL), skipping blank lines."""
+    with path.open(encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def select(rows: list[dict], categories: tuple[str, ...], limit: int | None = None) -> list[dict]:
+    """Rows in the given categories, in file order, optionally only the first `limit`."""
+    chosen = [r for r in rows if r["category"] in categories]
+    return chosen[:limit] if limit else chosen
+
+
+def save_results(kind: str, payload: dict, limit: int | None = None) -> Path:
+    """Write results to evals/results/<date>_<dataset version>_<kind>[_limitN].json.
+
+    Trial runs get a _limitN suffix so they are never mistaken for a full run.
+    """
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    suffix = f"_limit{limit}" if limit else ""
+    path = RESULTS_DIR / f"{date.today().isoformat()}_{DATASET_VERSION}_{kind}{suffix}.json"
+    header = {"date": date.today().isoformat(), "dataset": DATASET_VERSION, "limit": limit}
+    path.write_text(json.dumps(header | payload, indent=2, ensure_ascii=False) + "\n",
+                    encoding="utf-8")
+    return path
