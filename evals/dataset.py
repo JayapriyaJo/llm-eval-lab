@@ -31,15 +31,18 @@ def select(rows: list[dict], categories: tuple[str, ...], limit: int | None = No
     return chosen[:limit] if limit else chosen
 
 
-def save_results(kind: str, payload: dict, limit: int | None = None) -> Path:
-    """Write results to evals/results/<date>_<dataset version>_<kind>[_limitN].json.
+def save_results(kind: str, payload: dict, limit: int | None = None,
+                 keyword: str | None = None) -> Path:
+    """Write results to evals/results/<date>_<dataset version>_<kind>[_limitN][_partial].json.
 
-    Trial runs get a _limitN suffix so they are never mistaken for a full run.
+    Trial runs get a _limitN suffix, and runs that picked only some tests with
+    pytest -k get _partial, so neither is ever mistaken for a full run.
     """
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    suffix = f"_limit{limit}" if limit else ""
+    suffix = (f"_limit{limit}" if limit else "") + ("_partial" if keyword else "")
     path = RESULTS_DIR / f"{date.today().isoformat()}_{DATASET_VERSION}_{kind}{suffix}.json"
-    header = {"date": date.today().isoformat(), "dataset": DATASET_VERSION, "limit": limit}
+    header = {"date": date.today().isoformat(), "dataset": DATASET_VERSION, "limit": limit,
+              "keyword": keyword or None}
     path.write_text(json.dumps(header | payload, indent=2, ensure_ascii=False) + "\n",
                     encoding="utf-8")
     return path

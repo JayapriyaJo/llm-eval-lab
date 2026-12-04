@@ -10,10 +10,10 @@ Commands, results and findings are in the main [README](../README.md#evals).
 | `golden_v1.jsonl` | The answer key: 30 questions, one JSON object per line |
 | `dataset.py` | Loads the dataset, selects rows by category, saves results |
 | `retrieval_eval.py` | Free retrieval eval (hit@3 and hit@1) |
-| `test_deepeval.py` | Paid evals: faithfulness, answer relevancy, refusal |
+| `test_deepeval.py` | Paid evals: faithfulness, answer relevancy, correctness (GEval), refusal |
 | `judge.py` | Claude Haiku 5.5 as DeepEval's judge, plus a token/cost counter |
 | `conftest.py` | Pytest fixtures, one test per question, cost summary, saves results |
-| `results/` | One JSON per run: `<date>_<dataset>_<eval>[_limitN].json` |
+| `results/` | One JSON per run: `<date>_<dataset>_<eval>[_limitN][_partial].json` |
 
 ## Golden dataset format
 
@@ -31,5 +31,6 @@ Commands, results and findings are in the main [README](../README.md#evals).
 
 ## Ideas for next phases
 
-- Correctness: compare answers with `expected_answer` (not measured yet).
+- Judge retry: retry once when the judge's JSON has no score (one `KeyError: 'score'` in the 2026-12-04 run).
+- `golden_v2`: narrow ans-05's expected answer to what the question asks.
 - Consistency: how much answers vary across repeated runs (the model has no `temperature`).

@@ -1,6 +1,7 @@
 """Shared setup for the paid evals (pytest -m eval).
 
 - --limit N (registered in the root conftest.py): run only the first N questions of each eval group (cheap trial).
+- pytest -k "...": runs only some tests; the results file then gets a _partial suffix.
 - Session-wide fixtures: one retriever, one judge, one token counter.
 - At the end: print token use and cost, and save results to evals/results/.
 """
@@ -98,11 +99,12 @@ def pytest_sessionfinish(session):
             "mean_score": round(sum(scores) / len(scores), 3) if scores else None,
         }
     limit = session.config.getoption("--limit")
+    keyword = session.config.getoption("keyword")  # the -k expression, "" when not used
     session.config._eval_results_path = save_results("deepeval", {
         "assistant_model": MODEL, "judge_model": f"{MODEL} (effort=low)",
         "threshold": THRESHOLD, "summary": summary,
         "usage": tracker.summary() if tracker else None, "results": records,
-    }, limit=limit)
+    }, limit=limit, keyword=keyword)
     session.config._eval_summary = summary
 
 

@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-04",
+  "dataset": "golden_v1",
+  "limit": null,
+  "keyword": "correctness and multi-02",
+  "assistant_model": "claude-haiku-5-5",
+  "judge_model": "claude-haiku-5-5 (effort=low)",
+  "threshold": 0.7,
+  "summary": {
+    "Correctness [GEval]": {
+      "passed": 0,
+      "total": 1,
+      "mean_score": 0.4
+    }
+  },
+  "usage": {
+    "calls": 2,
+    "input_tokens": 1929,
+    "output_tokens": 337,
+    "cost_usd": 0.0004
+  },
+  "results": [
+    {
+      "id": "multi-02",
+      "category": "multi-page",
+      "metric": "Correctness [GEval]",
+      "question": "A purchase order is for 8,000 EUR. Who needs to approve it, and until when can it be cancelled after approval?",
+      "expected_answer": "By default, your line manager. If your administrator has added the common rule for purchase orders over 5,000 EUR, an Administrator must also approve. It can be cancelled only before it is marked as Received.",
+      "answer": "**Approval:** The submitter's line manager must approve it, and an Administrator must also approve it because it is over 5,000 EUR.\n\n**Cancellation:** An approved PO can be cancelled only before it is marked as Received.",
+      "sources": [
+        "approval-workflows.md",
+        "expense-limits.md",
+        "purchase-orders.md"
+      ],
+      "score": 0.4,
+      "threshold": 0.7,
+      "passed": false,
+      "reason": "The actual output correctly identifies the line manager as the default approver and adds an Administrator approval for POs over 5,000 EUR, and it correctly states cancellation is possible only before the PO is marked as Received. However, it drops the key conditional qualifier that the Administrator requirement applies only if an administrator has added the common rule; it states this as always true. Under the evaluation steps, turning a conditional rule into an unconditional one counts as a contradiction, which lowers the score significantly despite the otherwise accurate content."
+    }
+  ]
+}
