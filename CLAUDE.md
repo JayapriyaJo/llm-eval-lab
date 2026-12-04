@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A portfolio project about **testing AI systems**. Phase 1 (done) is the system under test: a small RAG assistant answering questions about **LedgerLeaf ERP**, a fictional business app. Phase 2 (done) adds a golden dataset and evals in `evals/`: retrieval hit@3/hit@1, DeepEval faithfulness and answer relevancy, and "I don't know" refusals. Not yet measured: correctness against `expected_answer`, consistency across repeated runs.
+A portfolio project about **testing AI systems**. Phase 1 (done) is the system under test: a small RAG assistant answering questions about **LedgerLeaf ERP**, a fictional business app. Phase 2 (done) adds a golden dataset and evals in `evals/`: retrieval hit@3/hit@1, DeepEval faithfulness and answer relevancy, and "I don't know" refusals. Phase 2b (done) adds correctness against `expected_answer` (GEval). Not yet measured: consistency across repeated runs.
 
 ## Commands
 
@@ -21,7 +21,7 @@ pytest tests/test_retriever.py::test_returns_top_k_sorted   # single test
 
 python -m evals.retrieval_eval                     # free retrieval eval
 pytest -m eval --limit 2 -v                        # paid trial (~$0.003): first 2 per eval group
-pytest -m eval -v                                  # paid full run (~$0.04)
+pytest -m eval -v                                  # paid full run (~$0.04, 222 calls)
 pytest -m eval -v -k "ans-07"                      # one golden question
 ```
 
@@ -40,10 +40,14 @@ Pipeline: question → `Retriever.search` (TF-IDF + cosine similarity over `data
 - `data/docs/` is both the knowledge base and the ground truth for evals. Doc `doc_id` is the file name, and it is what gets cited as a source. `tests/test_retriever.py` asserts there are exactly 10 docs, so adding or removing a page means updating that test.
 
 Evals (`evals/`):
-- `golden_v1.jsonl` is the answer key; `evals/dataset.py` owns loading, the version string and `save_results` (files go to `evals/results/<date>_<dataset>_<eval>[_limitN].json`). Every expected answer must be backed by a sentence in `data/docs/`, including qualifiers (e.g. rules administrators *can* add are not defaults). Meaning-changing edits mean a new dataset version.
+- `golden_v1.jsonl` is the answer key; `evals/dataset.py` owns loading, the version string (`DATASET_VERSION`) and `save_results` (files go to `evals/results/<date>_<dataset>_<eval>[_limitN].json`). Every expected answer must be backed by a sentence in `data/docs/`, including qualifiers (e.g. rules administrators *can* add are not defaults). Meaning-changing edits mean a new dataset version (`golden_v2.jsonl` + bump `DATASET_VERSION`), so old results stay comparable.
+- Categories decide which evals a row gets: `answerable`, `paraphrase`, `multi-page` are judged (faithfulness, relevancy, correctness); `unanswerable` rows (empty `expected_source`, answer exactly `I don't know`) get the refusal check. `tests/test_golden_dataset.py` locks the shape for free: 30 rows, mix 18/6/3/3, source counts per category, so adding or recategorizing rows means updating that test.
+- Pass threshold for judged metrics is 0.7 (`THRESHOLD`). The README "Results" section reports the latest full run; update it when a new full run is saved.
 - `evals/conftest.py` turns each golden row into a test (`judged_row` / `refusal_row` via `pytest_generate_tests`), caches one RAG answer per question across metrics, and writes results plus a cost summary at session end. `--limit` is registered in the root `conftest.py` because options in subfolder conftests load too late.
 - `evals/judge.py`: `ClaudeJudge` (DeepEval judge on `claude-haiku-5-5`, effort low, returns text that DeepEval parses as JSON) and `CountingClient`, which wraps the Anthropic client to add up `usage` for cost. The assistant is measured through `answer_question(..., client=CountingClient(...))`, so `src/` stays unchanged.
-- Metrics are built with `eval_mode="llm"` and `async_mode=False`; `DEEPEVAL_TELEMETRY_OPT_OUT` is set before importing DeepEval.
+- Metrics are built with `async_mode=False` (plus `eval_mode="llm"` for faithfulness/relevancy); `DEEPEVAL_TELEMETRY_OPT_OUT` is set before importing DeepEval.
+- Correctness (`test_correctness`) is a `GEval` metric comparing `actual_output` with `expected_output` (= `expected_answer`). Its `CORRECTNESS_STEPS` are fixed in code (no extra step-generation call, same steps every run) and `CORRECTNESS_RUBRIC` puts a missing key fact or dropped condition at 4-6/10, below the threshold. Extra correct details must not lower the score. Changing the steps or rubric changes what the scores mean, so note it in the README Results.
+- Results files: `_limitN` suffix for `--limit` runs, `_partial` for `-k` runs (`save_results(..., keyword=...)`), so only an unfiltered run produces the plain full-run file the README reports.
 
 ## Conventions
 

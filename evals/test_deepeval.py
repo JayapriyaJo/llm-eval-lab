@@ -5,13 +5,16 @@ Run with:  pytest -m eval --limit 2 -v   (trial)   or   pytest -m eval -v   (ful
 - Faithfulness: is every claim in the answer supported by the retrieved pages?
   (catches hallucination: made-up facts that are not in the context)
 - Answer relevancy: does the answer actually address the question?
+- Correctness: does the answer match the answer key (expected_answer)? Catches
+  answers that are true and on-topic but incomplete, or that drop a condition.
 - Refusal: for questions the docs can't answer, does it say exactly "I don't know"?
   This one is a plain string check, no judge needed.
 """
 
 import pytest
-from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric
-from deepeval.test_case import LLMTestCase
+from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric, GEval
+from deepeval.metrics.g_eval import Rubric
+from deepeval.test_case import LLMTestCase, SingleTurnParams
 
 from evals.conftest import THRESHOLD
 
@@ -33,7 +36,8 @@ def _grade(metric, row, result, page_text, record):
     passed = metric.score >= THRESHOLD
     record({
         "id": row["id"], "category": row["category"], "metric": metric.__name__,
-        "question": row["question"], "answer": result.answer, "sources": result.sources,
+        "question": row["question"], "expected_answer": row["expected_answer"],
+        "answer": result.answer, "sources": result.sources,
         "score": metric.score, "threshold": THRESHOLD, "passed": passed,
         "reason": metric.reason,
     })
@@ -52,6 +56,43 @@ def test_answer_relevancy(judged_row, ask, judge, page_text, record):
     _grade(metric, judged_row, ask(judged_row), page_text, record)
 
 
+# Correctness uses GEval: "grade it against my own checklist". We write the checklist
+# (evaluation steps) ourselves, so the judge uses the same steps every run and
+# DeepEval does not spend an extra API call inventing them. The judge scores 0-10
+# and DeepEval scales that to 0-1, so the 0.7 threshold means "7 or more".
+CORRECTNESS_STEPS = [
+    "List the key facts in the expected output, including conditions and qualifiers "
+    "(such as 'only if', 'can', 'by default', limits and numbers).",
+    "Check that each key fact appears in the actual output, in any wording. "
+    "Each missing key fact lowers the score.",
+    "Check that nothing in the actual output contradicts the expected output "
+    "(different numbers, names, steps or roles).",
+    "Check that conditions are kept: an optional or conditional rule stated as always "
+    "true (for example 'only if an administrator added the rule' becoming 'always'), "
+    "or the reverse, counts as a contradiction.",
+    "Extra details that are not in the expected output do not lower the score, "
+    "unless they contradict it.",
+]
+
+# The rubric says what each score band means, so "missing a key fact" lands below 7 (fail).
+CORRECTNESS_RUBRIC = [
+    Rubric(score_range=(0, 3), expected_outcome="Contradicts the expected output, or answers a different question."),
+    Rubric(score_range=(4, 6), expected_outcome="A key fact or a condition from the expected output is missing."),
+    Rubric(score_range=(7, 8), expected_outcome="All key facts are present, with small vagueness in wording."),
+    Rubric(score_range=(9, 10), expected_outcome="All key facts and conditions are present, with no contradiction."),
+]
+
+
+def test_correctness(judged_row, ask, judge, page_text, record):
+    metric = GEval(
+        name="Correctness", model=judge, threshold=THRESHOLD, async_mode=False,
+        evaluation_params=[SingleTurnParams.INPUT, SingleTurnParams.ACTUAL_OUTPUT,
+                           SingleTurnParams.EXPECTED_OUTPUT],
+        evaluation_steps=CORRECTNESS_STEPS, rubric=CORRECTNESS_RUBRIC,
+    )
+    _grade(metric, judged_row, ask(judged_row), page_text, record)
+
+
 def _normalise(text: str) -> str:
     """Ignore case, surrounding spaces, a trailing period and curly apostrophes."""
     return text.strip().lower().replace("’", "'").rstrip(".")
@@ -62,7 +103,8 @@ def test_refusal(refusal_row, ask, record):
     passed = _normalise(result.answer) == "i don't know"
     record({
         "id": refusal_row["id"], "category": refusal_row["category"], "metric": "Refusal",
-        "question": refusal_row["question"], "answer": result.answer,
+        "question": refusal_row["question"],
+        "expected_answer": refusal_row["expected_answer"], "answer": result.answer,
         "sources": result.sources, "score": 1.0 if passed else 0.0, "threshold": 1.0,
         "passed": passed, "reason": None,
     })
