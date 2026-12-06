@@ -16,6 +16,7 @@ from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric, GEval
 from deepeval.metrics.g_eval import Rubric
 from deepeval.test_case import LLMTestCase, SingleTurnParams
 
+from evals.checks import is_idk
 from evals.conftest import THRESHOLD
 
 pytestmark = pytest.mark.eval
@@ -93,14 +94,9 @@ def test_correctness(judged_row, ask, judge, page_text, record):
     _grade(metric, judged_row, ask(judged_row), page_text, record)
 
 
-def _normalise(text: str) -> str:
-    """Ignore case, surrounding spaces, a trailing period and curly apostrophes."""
-    return text.strip().lower().replace("’", "'").rstrip(".")
-
-
 def test_refusal(refusal_row, ask, record):
     result = ask(refusal_row)
-    passed = _normalise(result.answer) == "i don't know"
+    passed = is_idk(result.answer)
     record({
         "id": refusal_row["id"], "category": refusal_row["category"], "metric": "Refusal",
         "question": refusal_row["question"],
