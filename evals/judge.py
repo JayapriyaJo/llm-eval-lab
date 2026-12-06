@@ -9,6 +9,7 @@ import asyncio
 from dataclasses import dataclass
 
 import anthropic
+from deepeval.metrics.utils import trimAndLoadJson
 from deepeval.models import DeepEvalBaseLLM
 
 from src.config import MODEL
@@ -25,6 +26,7 @@ class UsageTracker:
     input_tokens: int = 0
     output_tokens: int = 0  # includes any thinking tokens, which are billed as output
     calls: int = 0
+    judge_retries: int = 0  # times the judge was asked again after a malformed reply
 
     def add(self, usage) -> None:
         self.input_tokens += usage.input_tokens
@@ -38,7 +40,8 @@ class UsageTracker:
 
     def summary(self) -> dict:
         return {"calls": self.calls, "input_tokens": self.input_tokens,
-                "output_tokens": self.output_tokens, "cost_usd": round(self.cost_usd, 4)}
+                "output_tokens": self.output_tokens, "cost_usd": round(self.cost_usd, 4),
+                "judge_retries": self.judge_retries}
 
 
 class CountingClient:
@@ -70,17 +73,35 @@ class ClaudeJudge(DeepEvalBaseLLM):
     parses it. `effort="low"` keeps the judge's thinking (and cost) small.
     """
 
-    def __init__(self, tracker: UsageTracker, model: str = MODEL, effort: str = "low"):
+    def __init__(self, tracker: UsageTracker, model: str = MODEL, effort: str = "low",
+                 client: anthropic.Anthropic | None = None):
+        # `client` can be a fake in free tests, like answer_question's client.
         self.tracker = tracker
         self.effort = effort
-        self.client = CountingClient(tracker)
+        self.client = CountingClient(tracker, client)
         super().__init__(model)
 
     def load_model(self):
         return self.client
 
     def generate(self, prompt: str, schema=None, **kwargs) -> str:
-        # `schema` is accepted but not used: DeepEval falls back to parsing JSON text.
+        """Ask the judge, and ask once more if its reply is malformed.
+
+        DeepEval passes `schema`: the shape it expects back (for GEval, a JSON
+        object with a required "score"). We don't send it to the API; DeepEval
+        parses our text as JSON. But we use it to check the reply: if the JSON
+        doesn't parse or a required field is missing (the "KeyError: 'score'"
+        seen in earlier runs), that is a formatting slip, not a verdict, so we
+        ask once more. Only once: a second bad reply goes back to DeepEval and
+        shows up as a judge error, so a broken judge can never loop or cost much.
+        """
+        text = self._ask(prompt)
+        if schema is not None and not self._fits(text, schema):
+            self.tracker.judge_retries += 1
+            text = self._ask(prompt)
+        return text
+
+    def _ask(self, prompt: str) -> str:
         response = self.client.messages.create(
             model=self.name,
             max_tokens=4096,
@@ -89,6 +110,18 @@ class ClaudeJudge(DeepEvalBaseLLM):
         )
         # Keep only the text blocks (Haiku 5.5 may also return thinking blocks).
         return "".join(b.text for b in response.content if b.type == "text")
+
+    @staticmethod
+    def _fits(text: str, schema) -> bool:
+        """True if the text holds JSON with every required field of the schema.
+        Uses DeepEval's own JSON finder, so we check exactly what it will read."""
+        try:
+            data = trimAndLoadJson(text)
+        except Exception:  # noqa: BLE001 - any parse failure means "malformed"
+            return False
+        required = [name for name, field in getattr(schema, "model_fields", {}).items()
+                    if field.is_required()]
+        return isinstance(data, dict) and all(name in data for name in required)
 
     async def a_generate(self, prompt: str, schema=None, **kwargs) -> str:
         return await asyncio.to_thread(self.generate, prompt, schema, **kwargs)

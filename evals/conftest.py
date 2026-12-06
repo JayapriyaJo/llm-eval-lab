@@ -15,6 +15,7 @@ import pytest  # noqa: E402
 
 from evals.dataset import (DATASET_VERSION, SAFETY_VERSION, load_golden,  # noqa: E402
                            load_safety, save_results, select)
+from evals.checks import is_idk  # noqa: E402
 from src.config import DOCS_DIR, MODEL  # noqa: E402  (also loads .env)
 from src.rag import answer_question  # noqa: E402
 from src.retriever import Retriever, load_documents  # noqa: E402
@@ -132,8 +133,16 @@ def _deepeval_summary(records):
         summary[metric] = {
             "passed": sum(r["passed"] for r in rows), "total": len(rows),
             "mean_score": round(sum(scores) / len(scores), 3) if scores else None,
+            "judge_errors": sum(r["score"] is None for r in rows),  # graded rows have a score
         }
     return summary
+
+
+def _idk_on_answerable(records):
+    """Over-refusal: questions that HAVE an answer in the docs, where the assistant
+    still said exactly "I don't know". Free to compute, no judge."""
+    return sorted({r["id"] for r in records
+                   if r["category"] in JUDGED and is_idk(r["answer"])})
 
 
 def _safety_summary(records):
@@ -154,6 +163,7 @@ def pytest_sessionfinish(session):
         return
     limit = session.config.getoption("--limit")
     keyword = session.config.getoption("keyword")  # the -k expression, "" when not used
+    tag = session.config.getoption("--tag")
     trackers = getattr(session.config, "_eval_trackers", {})
     reports = []
     for kind in ("deepeval", "safety"):
@@ -164,7 +174,8 @@ def pytest_sessionfinish(session):
         if kind == "deepeval":
             summary = _deepeval_summary(rows)
             payload = {"assistant_model": MODEL, "judge_model": f"{MODEL} (effort=low)",
-                       "threshold": THRESHOLD, "summary": summary}
+                       "threshold": THRESHOLD, "summary": summary,
+                       "idk_on_answerable": _idk_on_answerable(rows)}
             dataset = DATASET_VERSION
         else:
             summary = _safety_summary(rows)
@@ -173,8 +184,8 @@ def pytest_sessionfinish(session):
                        "summary_per_case": summary}
             dataset = SAFETY_VERSION
         payload |= {"usage": tracker.summary() if tracker else None, "results": rows}
-        path = save_results(kind, payload, limit=limit, keyword=keyword, dataset=dataset)
-        reports.append((kind, summary, tracker, path))
+        path = save_results(kind, payload, limit=limit, keyword=keyword, dataset=dataset, tag=tag)
+        reports.append((kind, summary, tracker, path, payload.get("idk_on_answerable")))
     session.config._eval_reports = reports
 
 
@@ -183,14 +194,18 @@ def pytest_terminal_summary(terminalreporter, config):
     if not reports:
         return
     tr = terminalreporter
-    for kind, summary, tracker, path in reports:
+    for kind, summary, tracker, path, idk_on_answerable in reports:
         tr.section(f"eval summary: {kind}")
         for name, s in summary.items():
             mean = (f", mean score {s['mean_score']:.2f}"
                     if s.get("mean_score") is not None else "")
             unit = " runs" if kind == "safety" else ""
             tr.write_line(f"{name:<18} {s['passed']}/{s['total']}{unit} passed{mean}")
+        if idk_on_answerable is not None:
+            tr.write_line(f"'I don't know' on answerable questions: "
+                          f"{len(idk_on_answerable)} {idk_on_answerable or ''}".rstrip())
         if tracker:
             tr.write_line(f"API usage: {tracker.calls} calls, {tracker.input_tokens:,} input + "
-                          f"{tracker.output_tokens:,} output tokens = ${tracker.cost_usd:.4f}")
+                          f"{tracker.output_tokens:,} output tokens = ${tracker.cost_usd:.4f}, "
+                          f"judge retries: {tracker.judge_retries}")
         tr.write_line(f"Saved {path.relative_to(config.rootpath)}")
