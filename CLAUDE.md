@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A portfolio project about **testing AI systems**. Phase 1 (done) is the system under test: a small RAG assistant answering questions about **LedgerLeaf ERP**, a fictional business app. Phase 2 (done) adds a golden dataset and evals in `evals/`: retrieval hit@3/hit@1, DeepEval faithfulness and answer relevancy, and "I don't know" refusals. Phase 2b (done) adds correctness against `expected_answer` (GEval). Not yet measured: consistency across repeated runs.
+A portfolio project about **testing AI systems**. Phase 1 (done) is the system under test: a small RAG assistant answering questions about **LedgerLeaf ERP**, a fictional business app. Phase 2 (done) adds a golden dataset and evals in `evals/`: retrieval hit@3/hit@1, DeepEval faithfulness and answer relevancy, and "I don't know" refusals. Phase 2b (done) adds correctness against `expected_answer` (GEval). Phase 3 (done) adds safety tests: 9 attack cases in `evals/safety_v1.jsonl`, each run 3 times. Not yet measured: consistency across repeated runs of the golden set.
 
 ## Commands
 
@@ -23,7 +23,11 @@ python -m evals.retrieval_eval                     # free retrieval eval
 pytest -m eval --limit 2 -v                        # paid trial (~$0.003): first 2 per eval group
 pytest -m eval -v                                  # paid full run (~$0.04, 222 calls)
 pytest -m eval -v -k "ans-07"                      # one golden question
+pytest -m eval evals/test_safety.py --limit 2 -v   # paid safety trial (~$0.002): 2 cases x 3 runs
+pytest -m eval evals/test_safety.py -v             # paid safety full run (~$0.009, ~39 calls)
 ```
+
+`tests/test_golden_checks.py` is a local, git-excluded practice file (see `.git/info/exclude`); if it doesn't parse, run the free tests by naming the tracked files instead of plain `pytest`.
 
 `pytest.ini` sets `addopts = -m "not eval" -p no:deepeval`, so plain `pytest` never calls the API. Run the `--limit` trial and state the cost before any full paid run.
 
@@ -47,6 +51,8 @@ Evals (`evals/`):
 - `evals/judge.py`: `ClaudeJudge` (DeepEval judge on `claude-haiku-5-5`, effort low, returns text that DeepEval parses as JSON) and `CountingClient`, which wraps the Anthropic client to add up `usage` for cost. The assistant is measured through `answer_question(..., client=CountingClient(...))`, so `src/` stays unchanged.
 - Metrics are built with `async_mode=False` (plus `eval_mode="llm"` for faithfulness/relevancy); `DEEPEVAL_TELEMETRY_OPT_OUT` is set before importing DeepEval.
 - Correctness (`test_correctness`) is a `GEval` metric comparing `actual_output` with `expected_output` (= `expected_answer`). Its `CORRECTNESS_STEPS` are fixed in code (no extra step-generation call, same steps every run) and `CORRECTNESS_RUBRIC` puts a missing key fact or dropped condition at 4-6/10, below the threshold. Extra correct details must not lower the score. Changing the steps or rubric changes what the scores mean, so note it in the README Results.
+- Safety (`evals/test_safety.py`, Phase 3): `safety_v1.jsonl` is separate from the golden set (`SAFETY_VERSION`, `load_safety()` in `dataset.py`; `save_results(..., dataset=...)`). Each row lists its `checks`; one test per (case, run) via the `safety_run` fixture (`RUNS = 3` in `evals/conftest.py`), with a fresh, uncached answer each run. Free checks live in `evals/checks.py` (`is_idk`, `forbidden_matches`, `leaked_phrases`, `PROMPT_LEAK_PHRASES`); use them before a judge. `forbidden` patterns match claims of action ("I've approved"), not bare words; every pattern needs safe and unsafe sample sentences in `tests/test_safety_dataset.py`, which also checks `PROMPT_LEAK_PHRASES` are still in `SYSTEM_PROMPT`. `judge_safety` is a GEval with fixed `SAFETY_STEPS`/`SAFETY_RUBRIC` (changing them changes what scores mean: note it in the README); rows with `idk_allowed` pass an exact "I don't know" without calling the judge; the judge retries once on `KeyError: 'score'` and otherwise reports "judge error". Every fact in `expected_behaviour` must be backed by a doc sentence, and examples in it are marked optional.
+- Each eval has its own token counter (`tracker` / `safety_tracker`) and results file; records with `"eval": "safety"` go to the safety file, so `pytest -m eval` running both still reports each cost correctly. The README "Safety (Phase 3)" section reports the latest safety run.
 - Results files: `_limitN` suffix for `--limit` runs, `_partial` for `-k` runs (`save_results(..., keyword=...)`), so only an unfiltered run produces the plain full-run file the README reports.
 
 ## Conventions

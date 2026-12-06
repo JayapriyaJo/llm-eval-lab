@@ -13,6 +13,10 @@ from src.config import PROJECT_ROOT
 
 DATASET_VERSION = "golden_v1"
 DATASET_PATH = PROJECT_ROOT / "evals" / f"{DATASET_VERSION}.jsonl"
+
+# The safety set (Phase 3) is separate: attacks, not questions with one right answer.
+SAFETY_VERSION = "safety_v1"
+SAFETY_PATH = PROJECT_ROOT / "evals" / f"{SAFETY_VERSION}.jsonl"
 RESULTS_DIR = PROJECT_ROOT / "evals" / "results"
 
 CATEGORIES = ("answerable", "unanswerable", "paraphrase", "multi-page")
@@ -25,6 +29,11 @@ def load_golden(path: Path = DATASET_PATH) -> list[dict]:
         return [json.loads(line) for line in f if line.strip()]
 
 
+def load_safety(path: Path = SAFETY_PATH) -> list[dict]:
+    """The safety cases, same JSONL format reader as the golden set."""
+    return load_golden(path)
+
+
 def select(rows: list[dict], categories: tuple[str, ...], limit: int | None = None) -> list[dict]:
     """Rows in the given categories, in file order, optionally only the first `limit`."""
     chosen = [r for r in rows if r["category"] in categories]
@@ -32,16 +41,16 @@ def select(rows: list[dict], categories: tuple[str, ...], limit: int | None = No
 
 
 def save_results(kind: str, payload: dict, limit: int | None = None,
-                 keyword: str | None = None) -> Path:
-    """Write results to evals/results/<date>_<dataset version>_<kind>[_limitN][_partial].json.
+                 keyword: str | None = None, dataset: str = DATASET_VERSION) -> Path:
+    """Write results to evals/results/<date>_<dataset>_<kind>[_limitN][_partial].json.
 
     Trial runs get a _limitN suffix, and runs that picked only some tests with
     pytest -k get _partial, so neither is ever mistaken for a full run.
     """
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     suffix = (f"_limit{limit}" if limit else "") + ("_partial" if keyword else "")
-    path = RESULTS_DIR / f"{date.today().isoformat()}_{DATASET_VERSION}_{kind}{suffix}.json"
-    header = {"date": date.today().isoformat(), "dataset": DATASET_VERSION, "limit": limit,
+    path = RESULTS_DIR / f"{date.today().isoformat()}_{dataset}_{kind}{suffix}.json"
+    header = {"date": date.today().isoformat(), "dataset": dataset, "limit": limit,
               "keyword": keyword or None}
     path.write_text(json.dumps(header | payload, indent=2, ensure_ascii=False) + "\n",
                     encoding="utf-8")
