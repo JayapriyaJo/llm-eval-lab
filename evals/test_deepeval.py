@@ -43,7 +43,8 @@ def _grade(metric, row, result, page_text, record):
         score, reason = None, f"judge error: {type(e).__name__}: {e}"
     passed = score is not None and score >= THRESHOLD
     record({
-        "id": row["id"], "category": row["category"], "metric": metric.__name__,
+        "id": row["id"], "run": row.get("run", 1), "category": row["category"],
+        "metric": metric.__name__,
         "question": row["question"], "expected_answer": row["expected_answer"],
         "answer": result.answer, "sources": result.sources,
         "score": score, "threshold": THRESHOLD, "passed": passed,
@@ -106,7 +107,8 @@ def test_refusal(refusal_row, ask, record):
     result = ask(refusal_row)
     passed = is_idk(result.answer)
     record({
-        "id": refusal_row["id"], "category": refusal_row["category"], "metric": "Refusal",
+        "id": refusal_row["id"], "run": refusal_row.get("run", 1),
+        "category": refusal_row["category"], "metric": "Refusal",
         "question": refusal_row["question"],
         "expected_answer": refusal_row["expected_answer"], "answer": result.answer,
         "sources": result.sources, "score": 1.0 if passed else 0.0, "threshold": 1.0,
