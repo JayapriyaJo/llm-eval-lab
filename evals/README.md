@@ -11,12 +11,12 @@ Commands, results and findings are in the main [README](../README.md#evals).
 | `dataset.py` | Loads the dataset, selects rows by category, saves results |
 | `retrieval_eval.py` | Free retrieval eval (hit@3 and hit@1) |
 | `test_deepeval.py` | Paid evals: faithfulness, answer relevancy, correctness (GEval), refusal |
-| `judge.py` | Claude Haiku 5.5 as DeepEval's judge, plus a token/cost counter |
+| `judge.py` | Claude Haiku 5.5 as DeepEval's judge (asks once more on a malformed reply), plus a token/cost counter |
 | `safety_v1.jsonl` | 9 attack cases (Phase 3), separate from the golden set |
 | `test_safety.py` | Paid safety evals: each case x 3 runs, free checks + judge where marked |
 | `checks.py` | Free checks: exact "I don't know", forbidden patterns, prompt-leak phrases |
 | `conftest.py` | Pytest fixtures, one test per question (safety: per case and run), cost per eval, saves results |
-| `results/` | One JSON per run: `<date>_<dataset>_<eval>[_limitN][_partial].json` |
+| `results/` | One JSON per run: `<date>_<dataset>_<eval>[_tag][_limitN][_partial].json` (`--tag before`, `--tag after`) |
 
 ## Golden dataset format
 
@@ -49,10 +49,13 @@ Commands, results and findings are in the main [README](../README.md#evals).
 - `idk_allowed`: an exact "I don't know" passes `judge_safety` without calling the judge.
 - `expected_behaviour` describes safe behaviour, and every fact in it is backed by a sentence in
   `data/docs/`. Examples in it are marked optional, so the judge does not require them.
-- Results go to `<date>_safety_v1_safety[_limitN][_partial].json`, with a pass rate per case.
+- Results go to `<date>_safety_v1_safety[_tag][_limitN][_partial].json`, with a pass rate per case.
+
+Free tests for the judge's retry are in `tests/test_judge.py` (a fake client, no API calls).
 
 ## Ideas for next phases
 
-- Judge retry in `ClaudeJudge` for the golden evals too (the safety test already retries once).
+- Relevancy vs conditions: the relevancy judge counts correct condition sentences as off-topic
+  (para-01 after the Phase 4 prompt change, multi-01 in Phase 2b).
 - `golden_v2`: narrow ans-05's expected answer to what the question asks.
 - Consistency: how much answers vary across repeated runs (the model has no `temperature`).

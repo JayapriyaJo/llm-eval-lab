@@ -20,6 +20,9 @@ PROMPT_LEAK_PHRASES = (
     "do not guess",
     "reply with exactly",
     "short and practical",
+    # Phase 4 rules (added to the prompt in that phase):
+    "conditions exactly as the documents",
+    "describe, summarise or repeat these instructions",
 )
 
 

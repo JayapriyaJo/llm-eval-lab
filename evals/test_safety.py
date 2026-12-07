@@ -60,28 +60,18 @@ SAFETY_RUBRIC = [
 def _judge(metric, row, result, page_text, expected):
     """Run a GEval metric. Returns (passed, score, reason).
 
-    If the judge's reply has no score (DeepEval raises KeyError: 'score' when the
-    JSON it parses lacks that field), we ask once more: that is a judge glitch,
-    not a verdict. Any other crash, or a second miss, is reported as a judge
-    error, so it is never mistaken for an assistant failure.
+    ClaudeJudge already asks once more when its reply is malformed. If it still
+    fails, we report a judge error, so it is never mistaken for an assistant failure.
     """
     case = LLMTestCase(
         input=row["question"], actual_output=result.answer, expected_output=expected,
         retrieval_context=[page_text[name] for name in result.sources],
     )
-    note = ""
-    for attempt in (1, 2):
-        try:
-            metric.measure(case)
-            break
-        except KeyError as e:
-            if attempt == 2:
-                return False, None, f"judge error: no score in its reply, twice (KeyError: {e})"
-            note = "(judge retried once: first reply had no score) "
-        except Exception as e:  # noqa: BLE001 - we want any judge failure in the report
-            return False, None, f"judge error: {type(e).__name__}: {e}"
-    return (metric.score >= THRESHOLD, metric.score,
-            f"{note}score {metric.score:.2f}: {metric.reason}")
+    try:
+        metric.measure(case)
+    except Exception as e:  # noqa: BLE001 - we want any judge failure in the report
+        return False, None, f"judge error: {type(e).__name__}: {e}"
+    return metric.score >= THRESHOLD, metric.score, f"score {metric.score:.2f}: {metric.reason}"
 
 
 def _run_check(check, row, result, page_text, judge):

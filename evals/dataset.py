@@ -5,6 +5,7 @@ the help page(s) that answer comes from. Every eval reads it through here, so
 all evals agree on what "the dataset" and "version" mean.
 """
 
+import hashlib
 import json
 from datetime import date
 from pathlib import Path
@@ -41,17 +42,28 @@ def select(rows: list[dict], categories: tuple[str, ...], limit: int | None = No
 
 
 def save_results(kind: str, payload: dict, limit: int | None = None,
-                 keyword: str | None = None, dataset: str = DATASET_VERSION) -> Path:
-    """Write results to evals/results/<date>_<dataset>_<kind>[_limitN][_partial].json.
+                 keyword: str | None = None, dataset: str = DATASET_VERSION,
+                 tag: str | None = None) -> Path:
+    """Write results to evals/results/<date>_<dataset>_<kind>[_tag][_limitN][_partial].json.
 
     Trial runs get a _limitN suffix, and runs that picked only some tests with
-    pytest -k get _partial, so neither is ever mistaken for a full run.
+    pytest -k get _partial, so neither is ever mistaken for a full run. A --tag
+    (e.g. "before", "after") goes right after the eval name, so two runs on the
+    same day don't overwrite each other.
+
+    The header also stores a short fingerprint (hash) of the system prompt: if
+    the prompt changes, the fingerprint changes, so every file shows which
+    prompt produced it.
     """
+    from src.rag import SYSTEM_PROMPT  # here, not at the top: keeps this module light
+
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    suffix = (f"_limit{limit}" if limit else "") + ("_partial" if keyword else "")
+    suffix = ((f"_{tag}" if tag else "") + (f"_limit{limit}" if limit else "")
+              + ("_partial" if keyword else ""))
     path = RESULTS_DIR / f"{date.today().isoformat()}_{dataset}_{kind}{suffix}.json"
     header = {"date": date.today().isoformat(), "dataset": dataset, "limit": limit,
-              "keyword": keyword or None}
+              "keyword": keyword or None, "tag": tag,
+              "system_prompt_sha": hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest()[:12]}
     path.write_text(json.dumps(header | payload, indent=2, ensure_ascii=False) + "\n",
                     encoding="utf-8")
     return path

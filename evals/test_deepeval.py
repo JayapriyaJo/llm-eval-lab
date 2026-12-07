@@ -33,16 +33,24 @@ def _test_case(row, result, page_text) -> LLMTestCase:
 
 
 def _grade(metric, row, result, page_text, record):
-    metric.measure(_test_case(row, result, page_text))
-    passed = metric.score >= THRESHOLD
+    # ClaudeJudge already asks once more on a malformed reply. If the judge still
+    # fails, record a judge error (score None) instead of crashing, so the row is
+    # visible in the results file and never counted as an assistant failure.
+    try:
+        metric.measure(_test_case(row, result, page_text))
+        score, reason = metric.score, metric.reason
+    except Exception as e:  # noqa: BLE001 - any judge failure goes in the report
+        score, reason = None, f"judge error: {type(e).__name__}: {e}"
+    passed = score is not None and score >= THRESHOLD
     record({
         "id": row["id"], "category": row["category"], "metric": metric.__name__,
         "question": row["question"], "expected_answer": row["expected_answer"],
         "answer": result.answer, "sources": result.sources,
-        "score": metric.score, "threshold": THRESHOLD, "passed": passed,
-        "reason": metric.reason,
+        "score": score, "threshold": THRESHOLD, "passed": passed,
+        "reason": reason,
     })
-    assert passed, f"{metric.__name__} {metric.score:.2f} < {THRESHOLD}: {metric.reason}"
+    assert score is not None, f"{metric.__name__}: {reason}"
+    assert passed, f"{metric.__name__} {score:.2f} < {THRESHOLD}: {reason}"
 
 
 def test_faithfulness(judged_row, ask, judge, page_text, record):
