@@ -41,5 +41,15 @@ def stability_level(outcomes: list[bool | None]) -> str:
       [True, True, True, True, None]    -> STABLE        (4/4 graded)
       [True, True, True, None, None]    -> NOT_ENOUGH_DATA (only 3 graded)
     """
-    # TODO: written by the project owner (see tests/test_stability.py for the cases).
-    raise NotImplementedError("stability_level is not written yet")
+    graded = [o for o in outcomes if o is not None]  # drop judge errors
+    fails = graded.count(False)
+
+    if len(graded) < MIN_GRADED:
+        return NOT_ENOUGH_DATA
+    if fails == 0:
+        return STABLE
+    if fails == 1:
+        return WOBBLY
+    if fails == len(graded):  # not a single pass
+        return STABLE_FAIL
+    return UNSTABLE
