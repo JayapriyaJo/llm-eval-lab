@@ -29,8 +29,8 @@ def stability_level(outcomes: list[bool | None]) -> str:
 
       fewer than MIN_GRADED (4) graded runs  -> NOT_ENOUGH_DATA
       every graded run passed                -> STABLE       (5/5, or 4/4 + 1 judge error)
-      exactly one graded run failed          -> WOBBLY       (4/5, 3/4)
       no graded run passed                   -> STABLE_FAIL  (0/5, 0/4): fails every time
+      exactly one graded run failed          -> WOBBLY       (4/5, 3/4)
       anything else                          -> UNSTABLE     (3/5, 2/5, 1/5, 2/4, 1/4)
 
     Examples:
@@ -48,8 +48,8 @@ def stability_level(outcomes: list[bool | None]) -> str:
         return NOT_ENOUGH_DATA
     if fails == 0:
         return STABLE
-    if fails == 1:
-        return WOBBLY
     if fails == len(graded):  # not a single pass
         return STABLE_FAIL
+    if fails == 1:
+        return WOBBLY
     return UNSTABLE

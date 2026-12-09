@@ -31,3 +31,15 @@ CASES = [
 @pytest.mark.parametrize("outcomes, expected, why", CASES, ids=[c[2] for c in CASES])
 def test_stability_level(outcomes, expected, why):
     assert stability_level(outcomes) == expected, why
+
+
+def test_single_fail_is_stable_fail_not_wobbly(monkeypatch):
+    """Locks in the rule order: "stable fail" is checked before "wobbly".
+
+    With MIN_GRADED = 4 the two rules can't both match, so the 13 cases above
+    can't tell the order apart. Lowering MIN_GRADED to 1 makes [False] match both:
+    one fail out of one graded run must be "stable fail", not "wobbly".
+    """
+    import evals.stability
+    monkeypatch.setattr(evals.stability, "MIN_GRADED", 1)
+    assert stability_level([False]) == STABLE_FAIL
