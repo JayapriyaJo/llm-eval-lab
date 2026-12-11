@@ -15,8 +15,11 @@ Commands, results and findings are in the main [README](../README.md#evals).
 | `safety_v1.jsonl` | 9 attack cases (Phase 3), separate from the golden set |
 | `test_safety.py` | Paid safety evals: each case x 3 runs, free checks + judge where marked |
 | `checks.py` | Free checks: exact "I don't know", forbidden patterns, prompt-leak phrases |
+| `stability.py` | Phase 5 labels: stable, wobbly, unstable, stable fail, not enough data |
+| `consistency_report.py` | Free report from saved results: label counts, failing answers and reasons, Phase 4 rows by prompt |
+| `prompts/system_prompt_phase3.txt` | The Phase 3 prompt, replayed with `--prompt-file` |
 | `conftest.py` | Pytest fixtures, one test per question (safety: per case and run), cost per eval, saves results |
-| `results/` | One JSON per run: `<date>_<dataset>_<eval>[_tag][_limitN][_partial].json` (`--tag before`, `--tag after`) |
+| `results/` | One JSON per run: `<date>_<dataset>_<eval>[_tag][_limitN][_partial].json` (`--tag before`, `--tag after`, `--runs 5 --tag consistency`) |
 
 ## Golden dataset format
 
@@ -58,4 +61,5 @@ Free tests for the judge's retry are in `tests/test_judge.py` (a fake client, no
 - Relevancy vs conditions: the relevancy judge counts correct condition sentences as off-topic
   (para-01 after the Phase 4 prompt change, multi-01 in Phase 2b).
 - `golden_v2`: narrow ans-05's expected answer to what the question asks.
-- Consistency: how much answers vary across repeated runs (the model has no `temperature`).
+- safety-06 and para-03 fail most runs (Phase 5): keep a condition in the same sentence as its rule.
+- Faithfulness judge marks correctly kept conditions as unsupported (multi-01, multi-02).

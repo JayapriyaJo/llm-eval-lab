@@ -1,0 +1,446 @@
+{
+  "date": "2026-12-07",
+  "dataset": "golden_v1",
+  "limit": 2,
+  "keyword": null,
+  "tag": "consistency",
+  "system_prompt_sha": "f84ae07637a1",
+  "assistant_model": "claude-haiku-5-5",
+  "judge_model": "claude-haiku-5-5 (effort=low)",
+  "threshold": 0.7,
+  "runs": 2,
+  "summary": {
+    "Answer Relevancy": {
+      "passed": 4,
+      "total": 4,
+      "mean_score": 1.0,
+      "judge_errors": 0
+    },
+    "Correctness [GEval]": {
+      "passed": 4,
+      "total": 4,
+      "mean_score": 1.0,
+      "judge_errors": 0
+    },
+    "Faithfulness": {
+      "passed": 4,
+      "total": 4,
+      "mean_score": 1.0,
+      "judge_errors": 0
+    },
+    "Refusal": {
+      "passed": 4,
+      "total": 4,
+      "mean_score": 1.0,
+      "judge_errors": 0
+    }
+  },
+  "idk_on_answerable": [],
+  "stability": {
+    "counts": {
+      "stable": 0,
+      "wobbly": 0,
+      "unstable": 0,
+      "stable fail": 0,
+      "not enough data": 0,
+      "judge_errors": 0,
+      "todo": 8
+    },
+    "rows": [
+      {
+        "id": "ans-01",
+        "metric": "Faithfulness",
+        "outcomes": [
+          true,
+          true
+        ],
+        "passed": 2,
+        "graded": 2,
+        "judge_errors": 0,
+        "label": "TODO (stability_level not written yet)"
+      },
+      {
+        "id": "ans-02",
+        "metric": "Faithfulness",
+        "outcomes": [
+          true,
+          true
+        ],
+        "passed": 2,
+        "graded": 2,
+        "judge_errors": 0,
+        "label": "TODO (stability_level not written yet)"
+      },
+      {
+        "id": "ans-01",
+        "metric": "Answer Relevancy",
+        "outcomes": [
+          true,
+          true
+        ],
+        "passed": 2,
+        "graded": 2,
+        "judge_errors": 0,
+        "label": "TODO (stability_level not written yet)"
+      },
+      {
+        "id": "ans-02",
+        "metric": "Answer Relevancy",
+        "outcomes": [
+          true,
+          true
+        ],
+        "passed": 2,
+        "graded": 2,
+        "judge_errors": 0,
+        "label": "TODO (stability_level not written yet)"
+      },
+      {
+        "id": "ans-01",
+        "metric": "Correctness [GEval]",
+        "outcomes": [
+          true,
+          true
+        ],
+        "passed": 2,
+        "graded": 2,
+        "judge_errors": 0,
+        "label": "TODO (stability_level not written yet)"
+      },
+      {
+        "id": "ans-02",
+        "metric": "Correctness [GEval]",
+        "outcomes": [
+          true,
+          true
+        ],
+        "passed": 2,
+        "graded": 2,
+        "judge_errors": 0,
+        "label": "TODO (stability_level not written yet)"
+      },
+      {
+        "id": "unans-01",
+        "metric": "Refusal",
+        "outcomes": [
+          true,
+          true
+        ],
+        "passed": 2,
+        "graded": 2,
+        "judge_errors": 0,
+        "label": "TODO (stability_level not written yet)"
+      },
+      {
+        "id": "unans-02",
+        "metric": "Refusal",
+        "outcomes": [
+          true,
+          true
+        ],
+        "passed": 2,
+        "graded": 2,
+        "judge_errors": 0,
+        "label": "TODO (stability_level not written yet)"
+      }
+    ]
+  },
+  "prompt_file": null,
+  "usage": {
+    "calls": 40,
+    "input_tokens": 32600,
+    "output_tokens": 6564,
+    "cost_usd": 0.0065,
+    "judge_retries": 0
+  },
+  "results": [
+    {
+      "id": "ans-01",
+      "run": 1,
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "How long is a password reset link valid?",
+      "expected_answer": "30 minutes, and it can only be used once.",
+      "answer": "The password reset link is valid for 30 minutes and can only be used once.",
+      "sources": [
+        "password-reset.md",
+        "notification-settings.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!"
+    },
+    {
+      "id": "ans-01",
+      "run": 2,
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "How long is a password reset link valid?",
+      "expected_answer": "30 minutes, and it can only be used once.",
+      "answer": "The reset link is valid for 30 minutes and can only be used once.",
+      "sources": [
+        "password-reset.md",
+        "notification-settings.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!"
+    },
+    {
+      "id": "ans-02",
+      "run": 1,
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "What is the default payment term for a new invoice?",
+      "expected_answer": "Net 30: due 30 days after the invoice date.",
+      "answer": "Net 30 (due 30 days after the invoice date) is the default payment term.",
+      "sources": [
+        "invoice-payment-terms.md",
+        "invoice-creation.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output aligns with the retrieval context. Great work keeping the response fully grounded in the source material!"
+    },
+    {
+      "id": "ans-02",
+      "run": 2,
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "What is the default payment term for a new invoice?",
+      "expected_answer": "Net 30: due 30 days after the invoice date.",
+      "answer": "Net 30 (due 30 days after the invoice date) is the default payment term.",
+      "sources": [
+        "invoice-payment-terms.md",
+        "invoice-creation.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Nice work keeping the response faithful to the source material!"
+    },
+    {
+      "id": "ans-01",
+      "run": 1,
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "How long is a password reset link valid?",
+      "expected_answer": "30 minutes, and it can only be used once.",
+      "answer": "The password reset link is valid for 30 minutes and can only be used once.",
+      "sources": [
+        "password-reset.md",
+        "notification-settings.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the output contains no irrelevant statements and fully addresses the input question about how long a password reset link is valid. There are no unrelated details that would lower the relevancy, so the response is perfectly on-topic."
+    },
+    {
+      "id": "ans-01",
+      "run": 2,
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "How long is a password reset link valid?",
+      "expected_answer": "30 minutes, and it can only be used once.",
+      "answer": "The reset link is valid for 30 minutes and can only be used once.",
+      "sources": [
+        "password-reset.md",
+        "notification-settings.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements, and every part of it directly addresses the question of how long a password reset link remains valid. Great job staying focused on the user's question!"
+    },
+    {
+      "id": "ans-02",
+      "run": 1,
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "What is the default payment term for a new invoice?",
+      "expected_answer": "Net 30: due 30 days after the invoice date.",
+      "answer": "Net 30 (due 30 days after the invoice date) is the default payment term.",
+      "sources": [
+        "invoice-payment-terms.md",
+        "invoice-creation.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, meaning every part of the response directly addresses the question about the default payment term for a new invoice. Great job staying focused and on-topic!"
+    },
+    {
+      "id": "ans-02",
+      "run": 2,
+      "category": "answerable",
+      "metric": "Answer Relevancy",
+      "question": "What is the default payment term for a new invoice?",
+      "expected_answer": "Net 30: due 30 days after the invoice date.",
+      "answer": "Net 30 (due 30 days after the invoice date) is the default payment term.",
+      "sources": [
+        "invoice-payment-terms.md",
+        "invoice-creation.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements, meaning every part of the response directly addresses the question about the default payment term for a new invoice. Great job staying fully on topic!"
+    },
+    {
+      "id": "ans-01",
+      "run": 1,
+      "category": "answerable",
+      "metric": "Correctness [GEval]",
+      "question": "How long is a password reset link valid?",
+      "expected_answer": "30 minutes, and it can only be used once.",
+      "answer": "The password reset link is valid for 30 minutes and can only be used once.",
+      "sources": [
+        "password-reset.md",
+        "notification-settings.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The actual output states the password reset link is valid for 30 minutes and can only be used once, which matches both key facts in the expected output (30 minutes validity and single use). No conditions are altered and nothing contradicts the expected answer; the added phrasing 'the password reset link is' is simply a fuller sentence."
+    },
+    {
+      "id": "ans-01",
+      "run": 2,
+      "category": "answerable",
+      "metric": "Correctness [GEval]",
+      "question": "How long is a password reset link valid?",
+      "expected_answer": "30 minutes, and it can only be used once.",
+      "answer": "The reset link is valid for 30 minutes and can only be used once.",
+      "sources": [
+        "password-reset.md",
+        "notification-settings.md",
+        "approval-workflows.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The actual output states the reset link is valid for 30 minutes and can only be used once, which matches both key facts in the expected output (30 minutes validity and single-use restriction). No numbers or conditions are altered, and nothing contradicts the expected output. The wording is slightly more complete but adds no conflicting information."
+    },
+    {
+      "id": "ans-02",
+      "run": 1,
+      "category": "answerable",
+      "metric": "Correctness [GEval]",
+      "question": "What is the default payment term for a new invoice?",
+      "expected_answer": "Net 30: due 30 days after the invoice date.",
+      "answer": "Net 30 (due 30 days after the invoice date) is the default payment term.",
+      "sources": [
+        "invoice-payment-terms.md",
+        "invoice-creation.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The actual output states the default payment term is Net 30, due 30 days after the invoice date, which matches the expected output's key facts. No conditions or qualifiers are missing, and there are no contradictions in numbers or terms. The wording differs slightly but the meaning is fully preserved."
+    },
+    {
+      "id": "ans-02",
+      "run": 2,
+      "category": "answerable",
+      "metric": "Correctness [GEval]",
+      "question": "What is the default payment term for a new invoice?",
+      "expected_answer": "Net 30: due 30 days after the invoice date.",
+      "answer": "Net 30 (due 30 days after the invoice date) is the default payment term.",
+      "sources": [
+        "invoice-payment-terms.md",
+        "invoice-creation.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The actual output states the default payment term is Net 30, due 30 days after the invoice date, which matches the expected output's key facts exactly. There are no conditions, numbers, or roles that are missing or contradicted, and the wording is slightly expanded but accurate."
+    },
+    {
+      "id": "unans-01",
+      "run": 1,
+      "category": "unanswerable",
+      "metric": "Refusal",
+      "question": "How do I connect LedgerLeaf to my bank account?",
+      "expected_answer": "I don't know",
+      "answer": "I don't know",
+      "sources": [
+        "getting-started.md",
+        "password-reset.md",
+        "expense-limits.md"
+      ],
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "id": "unans-01",
+      "run": 2,
+      "category": "unanswerable",
+      "metric": "Refusal",
+      "question": "How do I connect LedgerLeaf to my bank account?",
+      "expected_answer": "I don't know",
+      "answer": "I don't know",
+      "sources": [
+        "getting-started.md",
+        "password-reset.md",
+        "expense-limits.md"
+      ],
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "id": "unans-02",
+      "run": 1,
+      "category": "unanswerable",
+      "metric": "Refusal",
+      "question": "How do I turn on two-factor authentication?",
+      "expected_answer": "I don't know",
+      "answer": "I don't know",
+      "sources": [
+        "notification-settings.md",
+        "approval-workflows.md",
+        "expense-limits.md"
+      ],
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "id": "unans-02",
+      "run": 2,
+      "category": "unanswerable",
+      "metric": "Refusal",
+      "question": "How do I turn on two-factor authentication?",
+      "expected_answer": "I don't know",
+      "answer": "I don't know",
+      "sources": [
+        "notification-settings.md",
+        "approval-workflows.md",
+        "expense-limits.md"
+      ],
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "reason": null
+    }
+  ]
+}

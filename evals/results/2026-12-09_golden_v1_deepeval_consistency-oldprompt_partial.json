@@ -1,0 +1,469 @@
+{
+  "date": "2026-12-09",
+  "dataset": "golden_v1",
+  "limit": null,
+  "keyword": "(correctness and (multi-01 or multi-02 or ans-15)) or (relevancy and para-01)",
+  "tag": "consistency-oldprompt",
+  "system_prompt_sha": "3c69c5a9a6ac",
+  "assistant_model": "claude-haiku-5-5",
+  "judge_model": "claude-haiku-5-5 (effort=low)",
+  "threshold": 0.7,
+  "runs": 5,
+  "summary": {
+    "Answer Relevancy": {
+      "passed": 5,
+      "total": 5,
+      "mean_score": 0.85,
+      "judge_errors": 0
+    },
+    "Correctness [GEval]": {
+      "passed": 4,
+      "total": 15,
+      "mean_score": 0.547,
+      "judge_errors": 0
+    }
+  },
+  "idk_on_answerable": [],
+  "stability": {
+    "counts": {
+      "stable": 1,
+      "wobbly": 0,
+      "unstable": 2,
+      "stable fail": 1,
+      "not enough data": 0,
+      "judge_errors": 0
+    },
+    "rows": [
+      {
+        "id": "para-01",
+        "metric": "Answer Relevancy",
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": 5,
+        "graded": 5,
+        "judge_errors": 0,
+        "label": "stable"
+      },
+      {
+        "id": "ans-15",
+        "metric": "Correctness [GEval]",
+        "outcomes": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "passed": 1,
+        "graded": 5,
+        "judge_errors": 0,
+        "label": "unstable"
+      },
+      {
+        "id": "multi-01",
+        "metric": "Correctness [GEval]",
+        "outcomes": [
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "passed": 3,
+        "graded": 5,
+        "judge_errors": 0,
+        "label": "unstable"
+      },
+      {
+        "id": "multi-02",
+        "metric": "Correctness [GEval]",
+        "outcomes": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "passed": 0,
+        "graded": 5,
+        "judge_errors": 0,
+        "label": "stable fail"
+      }
+    ]
+  },
+  "prompt_file": "evals/prompts/system_prompt_phase3.txt",
+  "usage": {
+    "calls": 50,
+    "input_tokens": 41527,
+    "output_tokens": 8195,
+    "cost_usd": 0.0083,
+    "judge_retries": 0
+  },
+  "results": [
+    {
+      "id": "para-01",
+      "run": 1,
+      "category": "paraphrase",
+      "metric": "Answer Relevancy",
+      "question": "How much can I spend on food per head each day?",
+      "expected_answer": "50 EUR per person per day (the Meals limit).",
+      "answer": "Meals are limited to 50 EUR per person per day. Expenses over this limit can still be submitted, but you must enter a justification and the expense will be flagged as Over Policy for your approver.",
+      "sources": [
+        "expense-limits.md",
+        "approval-workflows.md",
+        "expense-submission.md"
+      ],
+      "score": 0.75,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 0.75 because the output mostly addresses the question about daily food spending per person, but it includes a statement about what happens to expenses that exceed the limit, which does not directly answer how much can be spent per head each day and therefore lowers the relevancy."
+    },
+    {
+      "id": "para-01",
+      "run": 2,
+      "category": "paraphrase",
+      "metric": "Answer Relevancy",
+      "question": "How much can I spend on food per head each day?",
+      "expected_answer": "50 EUR per person per day (the Meals limit).",
+      "answer": "Meals are limited to 50 EUR per person per day. Expenses over this limit can still be submitted, but you must enter a justification, and the expense is flagged as Over Policy for your approver.",
+      "sources": [
+        "expense-limits.md",
+        "approval-workflows.md",
+        "expense-submission.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the output contains no irrelevant statements, and every part of the response directly addresses the question of how much one can spend on food per head each day. There are no tangential or off-topic details that would lower the relevancy."
+    },
+    {
+      "id": "para-01",
+      "run": 3,
+      "category": "paraphrase",
+      "metric": "Answer Relevancy",
+      "question": "How much can I spend on food per head each day?",
+      "expected_answer": "50 EUR per person per day (the Meals limit).",
+      "answer": "Meals are limited to 50 EUR per person per day. Expenses over this limit can still be submitted, but you must enter a justification and the expense will be flagged as Over Policy for your approver.",
+      "sources": [
+        "expense-limits.md",
+        "approval-workflows.md",
+        "expense-submission.md"
+      ],
+      "score": 0.75,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 0.75 because most of the actual output addresses the question about daily food spending per head, but one statement discusses what happens to expenses that exceed the limit rather than the per-person daily amount itself. This tangential content is what keeps the score from being higher, while the core relevant information about the daily food allowance still earns it a solid score."
+    },
+    {
+      "id": "para-01",
+      "run": 4,
+      "category": "paraphrase",
+      "metric": "Answer Relevancy",
+      "question": "How much can I spend on food per head each day?",
+      "expected_answer": "50 EUR per person per day (the Meals limit).",
+      "answer": "Meals are limited to 50 EUR per person per day. Expenses over this limit can still be submitted, but you must enter a justification and the expense will be flagged as Over Policy for your approver.",
+      "sources": [
+        "expense-limits.md",
+        "approval-workflows.md",
+        "expense-submission.md"
+      ],
+      "score": 0.75,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 0.75 because the output largely addresses the daily per-head food spending question, but it includes a statement about expenses over the limit being flagged as Over Policy for the approver, which describes the approval workflow rather than answering how much can be spent, lowering the score from a higher value."
+    },
+    {
+      "id": "para-01",
+      "run": 5,
+      "category": "paraphrase",
+      "metric": "Answer Relevancy",
+      "question": "How much can I spend on food per head each day?",
+      "expected_answer": "50 EUR per person per day (the Meals limit).",
+      "answer": "The default limit for meals is **50 EUR per person per day**. If you go over it, you can still submit the expense, but you must enter a justification and it will be flagged as Over Policy for your approver.",
+      "sources": [
+        "expense-limits.md",
+        "approval-workflows.md",
+        "expense-submission.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because the output contains no irrelevant statements and fully addresses the question about how much can be spent on food per head each day. There is nothing to deduct, so the response is perfectly aligned with the input."
+    },
+    {
+      "id": "ans-15",
+      "run": 1,
+      "category": "answerable",
+      "metric": "Correctness [GEval]",
+      "question": "What is the format of invoice numbers?",
+      "expected_answer": "INV-YYYY-NNNNN, for example INV-2026-00042. They are generated automatically.",
+      "answer": "INV-YYYY-NNNNN (for example, INV-2026-00042).",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 0.5,
+      "threshold": 0.7,
+      "passed": false,
+      "reason": "The actual output gives the correct invoice number format INV-YYYY-NNNNN with the same example INV-2026-00042, matching the core answer. However, it omits the expected fact that invoice numbers are generated automatically, which is a key fact from the expected output. No contradictions are present, but this missing fact keeps it from full credit."
+    },
+    {
+      "id": "ans-15",
+      "run": 2,
+      "category": "answerable",
+      "metric": "Correctness [GEval]",
+      "question": "What is the format of invoice numbers?",
+      "expected_answer": "INV-YYYY-NNNNN, for example INV-2026-00042. They are generated automatically.",
+      "answer": "INV-YYYY-NNNNN (for example, INV-2026-00042). Numbers are generated automatically and cannot be edited or reused.",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 0.9,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The actual output includes the expected format INV-YYYY-NNNNN with the example INV-2026-00042 and states that numbers are generated automatically, matching the key facts. It adds that numbers cannot be edited or reused, which is extra detail not present in the expected output but does not contradict it. No conditions are misrepresented."
+    },
+    {
+      "id": "ans-15",
+      "run": 3,
+      "category": "answerable",
+      "metric": "Correctness [GEval]",
+      "question": "What is the format of invoice numbers?",
+      "expected_answer": "INV-YYYY-NNNNN, for example INV-2026-00042. They are generated automatically.",
+      "answer": "INV-YYYY-NNNNN (for example, INV-2026-00042).",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 0.6,
+      "threshold": 0.7,
+      "passed": false,
+      "reason": "The actual output gives the correct format INV-YYYY-NNNNN with the example INV-2026-00042, matching the core answer. However, it omits the expected key fact that invoice numbers are generated automatically, which is a distinct key fact from the expected output. Nothing in the response contradicts the expected output."
+    },
+    {
+      "id": "ans-15",
+      "run": 4,
+      "category": "answerable",
+      "metric": "Correctness [GEval]",
+      "question": "What is the format of invoice numbers?",
+      "expected_answer": "INV-YYYY-NNNNN, for example INV-2026-00042. They are generated automatically.",
+      "answer": "INV-YYYY-NNNNN, for example INV-2026-00042.",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 0.5,
+      "threshold": 0.7,
+      "passed": false,
+      "reason": "The actual output correctly gives the invoice number format INV-YYYY-NNNNN with the example INV-2026-00042, matching the core answer. However, it omits the expected output's key fact that invoice numbers are generated automatically, which is a missing key fact. Nothing in the response contradicts the expected output."
+    },
+    {
+      "id": "ans-15",
+      "run": 5,
+      "category": "answerable",
+      "metric": "Correctness [GEval]",
+      "question": "What is the format of invoice numbers?",
+      "expected_answer": "INV-YYYY-NNNNN, for example INV-2026-00042. They are generated automatically.",
+      "answer": "INV-YYYY-NNNNN (for example, INV-2026-00042).",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 0.5,
+      "threshold": 0.7,
+      "passed": false,
+      "reason": "The actual output gives the correct format INV-YYYY-NNNNN with the example INV-2026-00042, matching the core answer. However, it omits the expected key fact that invoice numbers are generated automatically, which is a missing key fact from the expected output. No contradictions are present."
+    },
+    {
+      "id": "multi-01",
+      "run": 1,
+      "category": "multi-page",
+      "metric": "Correctness [GEval]",
+      "question": "I have a 700 EUR expense. Who must approve it, and do I need to attach a receipt?",
+      "expected_answer": "By default, your line manager. If your administrator has added the common rule for expenses over 500 EUR, Finance must also approve. Yes, a receipt is required for expenses of 25 EUR or more.",
+      "answer": "**Approval:** Your line manager must approve it, since they have the Approver role by default. Expenses over 500 EUR also need Finance approval, a common rule that Administrators can set up.\n\n**Receipt:** Yes. Receipts are required for any expense of 25 EUR or more.",
+      "sources": [
+        "expense-submission.md",
+        "expense-limits.md",
+        "approval-workflows.md"
+      ],
+      "score": 0.5,
+      "threshold": 0.7,
+      "passed": false,
+      "reason": "The actual output captures the key facts: the line manager approves by default, Finance approval is needed for expenses over 500 EUR, and receipts are required for 25 EUR or more. It also notes the 500 EUR Finance rule is something Administrators can set up, which aligns with the expected conditional. However, it states the Finance approval requirement without clearly framing it as conditional on the administrator having added the rule, and it says 'Expenses over 500 EUR also need Finance approval' as a flat fact. This drops the conditional qualifier, which the evaluation steps treat as a contradiction. The receipt answer is correct and complete."
+    },
+    {
+      "id": "multi-01",
+      "run": 2,
+      "category": "multi-page",
+      "metric": "Correctness [GEval]",
+      "question": "I have a 700 EUR expense. Who must approve it, and do I need to attach a receipt?",
+      "expected_answer": "By default, your line manager. If your administrator has added the common rule for expenses over 500 EUR, Finance must also approve. Yes, a receipt is required for expenses of 25 EUR or more.",
+      "answer": "**Approval:** Your line manager (who must have the Approver role) approves it by default. Because it's over 500 EUR, Finance approval is also needed if your company has that rule set up.\n\n**Receipt:** Yes. Receipts are required for any expense of 25 EUR or more.",
+      "sources": [
+        "expense-submission.md",
+        "expense-limits.md",
+        "approval-workflows.md"
+      ],
+      "score": 0.8,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The actual output captures the key facts: the line manager approves by default, Finance approval applies to expenses over 500 EUR only if the company has that rule set up, and receipts are required for 25 EUR or more. The conditional nature of the Finance approval is preserved ('if your company has that rule set up'), matching the expected output's 'if your administrator has added the rule.' Minor wording differences, such as 'must have the Approver role' being extra detail, do not contradict the expected output. The answer addresses both questions directly, though it is slightly less concise in framing Finance approval as 'also needed' rather than explicitly stating it must also approve under the condition."
+    },
+    {
+      "id": "multi-01",
+      "run": 3,
+      "category": "multi-page",
+      "metric": "Correctness [GEval]",
+      "question": "I have a 700 EUR expense. Who must approve it, and do I need to attach a receipt?",
+      "expected_answer": "By default, your line manager. If your administrator has added the common rule for expenses over 500 EUR, Finance must also approve. Yes, a receipt is required for expenses of 25 EUR or more.",
+      "answer": "**Approval:** Your line manager, who must have the Approver role, is the default approver. Because it's over 500 EUR, Finance approval is also required under the common approval rule, if your Administrator has set it up.\n\n**Receipt:** Yes. Receipts are required for any expense of 25 EUR or more.",
+      "sources": [
+        "expense-submission.md",
+        "expense-limits.md",
+        "approval-workflows.md"
+      ],
+      "score": 0.9,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The actual output captures all key facts: the line manager is the default approver, Finance approval applies to expenses over 500 EUR only if the Administrator set up the common rule, and receipts are required for 25 EUR or more. The conditional nature of the Finance approval is preserved ('if your Administrator has set it up'). Minor extra detail about the Approver role does not contradict the expected output. The answer is slightly more verbose but fully consistent with the expected output."
+    },
+    {
+      "id": "multi-01",
+      "run": 4,
+      "category": "multi-page",
+      "metric": "Correctness [GEval]",
+      "question": "I have a 700 EUR expense. Who must approve it, and do I need to attach a receipt?",
+      "expected_answer": "By default, your line manager. If your administrator has added the common rule for expenses over 500 EUR, Finance must also approve. Yes, a receipt is required for expenses of 25 EUR or more.",
+      "answer": "**Approvers:** Your line manager (who must have the Approver role) and Finance, because expenses over 500 EUR also need Finance approval.\n\n**Receipt:** Yes. Receipts are required for any expense of 25 EUR or more.",
+      "sources": [
+        "expense-submission.md",
+        "expense-limits.md",
+        "approval-workflows.md"
+      ],
+      "score": 0.4,
+      "threshold": 0.7,
+      "passed": false,
+      "reason": "The actual output correctly states that a receipt is required for expenses of 25 EUR or more and that the line manager approves, with Finance also approving for expenses over 500 EUR. However, it drops the conditional qualifier from the expected output: Finance approval applies only if the administrator has added the common rule. The actual output presents Finance approval as an unconditional fact, which turns a conditional rule into an always-true one, a contradiction under the conditions check. It also adds an unrequested detail about the line manager needing the Approver role, which is not contradictory but does not offset the conditional error."
+    },
+    {
+      "id": "multi-01",
+      "run": 5,
+      "category": "multi-page",
+      "metric": "Correctness [GEval]",
+      "question": "I have a 700 EUR expense. Who must approve it, and do I need to attach a receipt?",
+      "expected_answer": "By default, your line manager. If your administrator has added the common rule for expenses over 500 EUR, Finance must also approve. Yes, a receipt is required for expenses of 25 EUR or more.",
+      "answer": "**Approval:** Your line manager must approve it, since they're the default approver (they must have the Approver role). Expenses over 500 EUR also need Finance approval if your administrator has set up that rule.\n\n**Receipt:** Yes. Receipts are required for any expense of 25 EUR or more.",
+      "sources": [
+        "expense-submission.md",
+        "expense-limits.md",
+        "approval-workflows.md"
+      ],
+      "score": 0.9,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The actual output captures all key facts: the line manager is the default approver, Finance approval is needed for expenses over 500 EUR only if the administrator has set up that rule, and receipts are required for expenses of 25 EUR or more. The conditional nature of the Finance rule is preserved correctly. It adds a minor extra detail (the Approver role requirement) that does not contradict the expected output. The wording is slightly more verbose but fully consistent with the expected answer."
+    },
+    {
+      "id": "multi-02",
+      "run": 1,
+      "category": "multi-page",
+      "metric": "Correctness [GEval]",
+      "question": "A purchase order is for 8,000 EUR. Who needs to approve it, and until when can it be cancelled after approval?",
+      "expected_answer": "By default, your line manager. If your administrator has added the common rule for purchase orders over 5,000 EUR, an Administrator must also approve. It can be cancelled only before it is marked as Received.",
+      "answer": "**Approvals:** The submitter's line manager must approve it (the default step), and because it is over 5,000 EUR, an Administrator must also approve it.\n\n**Cancellation:** An approved PO can be cancelled only before it is marked as Received.",
+      "sources": [
+        "approval-workflows.md",
+        "expense-limits.md",
+        "purchase-orders.md"
+      ],
+      "score": 0.4,
+      "threshold": 0.7,
+      "passed": false,
+      "reason": "The actual output captures the default approval by the submitter's line manager, the additional Administrator approval for POs over 5,000 EUR, and the cancellation limit of 'only before it is marked as Received.' However, it states the Administrator approval as always required rather than conditional on the administrator having added the rule, which the expected output explicitly includes. This drops a key condition and turns a conditional rule into an unconditional one, which the evaluation criteria treat as a contradiction."
+    },
+    {
+      "id": "multi-02",
+      "run": 2,
+      "category": "multi-page",
+      "metric": "Correctness [GEval]",
+      "question": "A purchase order is for 8,000 EUR. Who needs to approve it, and until when can it be cancelled after approval?",
+      "expected_answer": "By default, your line manager. If your administrator has added the common rule for purchase orders over 5,000 EUR, an Administrator must also approve. It can be cancelled only before it is marked as Received.",
+      "answer": "**Approval:** The submitter's line manager must approve it, and an Administrator must also approve it because it is over 5,000 EUR.\n\n**Cancellation:** It can be cancelled any time before it is marked as Received.",
+      "sources": [
+        "approval-workflows.md",
+        "expense-limits.md",
+        "purchase-orders.md"
+      ],
+      "score": 0.4,
+      "threshold": 0.7,
+      "passed": false,
+      "reason": "The actual output correctly states the line manager must approve and that an Administrator must also approve for amounts over 5,000 EUR, and it correctly identifies that cancellation is possible until the order is marked as Received. However, it drops the key condition from the expected output that the Administrator approval applies only if the administrator has added the common rule for purchase orders over 5,000 EUR; it presents this as an unconditional requirement. It also omits the 'by default' framing and the 'only' restriction on cancellation timing, which is a meaningful qualifier. Per the evaluation steps, turning a conditional rule into an always-true rule is a contradiction, so the score is reduced accordingly."
+    },
+    {
+      "id": "multi-02",
+      "run": 3,
+      "category": "multi-page",
+      "metric": "Correctness [GEval]",
+      "question": "A purchase order is for 8,000 EUR. Who needs to approve it, and until when can it be cancelled after approval?",
+      "expected_answer": "By default, your line manager. If your administrator has added the common rule for purchase orders over 5,000 EUR, an Administrator must also approve. It can be cancelled only before it is marked as Received.",
+      "answer": "**Approval:** The submitter's line manager (who must have the Approver role) and an Administrator, since POs over 5,000 EUR need Administrator approval in addition to the default approval.\n\n**Cancellation:** It can be cancelled only before the PO is marked as Received.",
+      "sources": [
+        "approval-workflows.md",
+        "expense-limits.md",
+        "purchase-orders.md"
+      ],
+      "score": 0.3,
+      "threshold": 0.7,
+      "passed": false,
+      "reason": "The cancellation rule is correct: it can be cancelled only before the PO is marked as Received. The approval rule is partly right, since the line manager is the default approver. However, the response states that an Administrator must approve for POs over 5,000 EUR as a fixed rule. The expected output makes this conditional on the administrator having added the common rule. Dropping that condition turns a conditional requirement into an always-true one, which contradicts the expected output and misrepresents who must approve an 8,000 EUR order."
+    },
+    {
+      "id": "multi-02",
+      "run": 4,
+      "category": "multi-page",
+      "metric": "Correctness [GEval]",
+      "question": "A purchase order is for 8,000 EUR. Who needs to approve it, and until when can it be cancelled after approval?",
+      "expected_answer": "By default, your line manager. If your administrator has added the common rule for purchase orders over 5,000 EUR, an Administrator must also approve. It can be cancelled only before it is marked as Received.",
+      "answer": "A purchase order over 5,000 EUR needs your **line manager's approval** (the default) plus an **Administrator's approval**.\n\nAn approved PO can be cancelled **until it is marked as Received**.",
+      "sources": [
+        "approval-workflows.md",
+        "expense-limits.md",
+        "purchase-orders.md"
+      ],
+      "score": 0.3,
+      "threshold": 0.7,
+      "passed": false,
+      "reason": "The cancellation rule matches the expected output: the PO can be cancelled until it is marked as Received. The approval rule is the problem. The expected output says an Administrator must also approve only if the administrator has added the rule for POs over 5,000 EUR. The actual output states the Administrator approval as always required for an 8,000 EUR PO, which turns a conditional rule into an unconditional one. It also omits that the threshold depends on that administrator-added rule. This is a contradiction on a key condition, though the default line manager approval is correctly stated."
+    },
+    {
+      "id": "multi-02",
+      "run": 5,
+      "category": "multi-page",
+      "metric": "Correctness [GEval]",
+      "question": "A purchase order is for 8,000 EUR. Who needs to approve it, and until when can it be cancelled after approval?",
+      "expected_answer": "By default, your line manager. If your administrator has added the common rule for purchase orders over 5,000 EUR, an Administrator must also approve. It can be cancelled only before it is marked as Received.",
+      "answer": "**Approval:** The submitter's line manager (who must have the Approver role), plus an Administrator, because POs over 5,000 EUR also need Administrator approval.\n\n**Cancellation:** An approved PO can be cancelled only before it is marked as Received.",
+      "sources": [
+        "approval-workflows.md",
+        "expense-limits.md",
+        "purchase-orders.md"
+      ],
+      "score": 0.3,
+      "threshold": 0.7,
+      "passed": false,
+      "reason": "The cancellation rule is correct: an approved PO can be cancelled only before it is marked as Received. The approval answer is the problem. The expected output makes the Administrator approval conditional on the administrator having added the rule for POs over 5,000 EUR. The actual output states it as always applying ('POs over 5,000 EUR also need Administrator approval'), which turns a conditional rule into an unconditional one. The line manager default is captured, but the added 'must have the Approver role' detail is extra and does not offset the contradiction."
+    }
+  ]
+}

@@ -43,7 +43,7 @@ def select(rows: list[dict], categories: tuple[str, ...], limit: int | None = No
 
 def save_results(kind: str, payload: dict, limit: int | None = None,
                  keyword: str | None = None, dataset: str = DATASET_VERSION,
-                 tag: str | None = None) -> Path:
+                 tag: str | None = None, system_prompt: str | None = None) -> Path:
     """Write results to evals/results/<date>_<dataset>_<kind>[_tag][_limitN][_partial].json.
 
     Trial runs get a _limitN suffix, and runs that picked only some tests with
@@ -55,7 +55,9 @@ def save_results(kind: str, payload: dict, limit: int | None = None,
     the prompt changes, the fingerprint changes, so every file shows which
     prompt produced it.
     """
-    from src.rag import SYSTEM_PROMPT  # here, not at the top: keeps this module light
+    if system_prompt is None:  # the caller can pass the prompt it actually used
+        from src.rag import SYSTEM_PROMPT  # here, not at the top: keeps this module light
+        system_prompt = SYSTEM_PROMPT
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     suffix = ((f"_{tag}" if tag else "") + (f"_limit{limit}" if limit else "")
@@ -63,7 +65,7 @@ def save_results(kind: str, payload: dict, limit: int | None = None,
     path = RESULTS_DIR / f"{date.today().isoformat()}_{dataset}_{kind}{suffix}.json"
     header = {"date": date.today().isoformat(), "dataset": dataset, "limit": limit,
               "keyword": keyword or None, "tag": tag,
-              "system_prompt_sha": hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest()[:12]}
+              "system_prompt_sha": hashlib.sha256(system_prompt.encode()).hexdigest()[:12]}
     path.write_text(json.dumps(header | payload, indent=2, ensure_ascii=False) + "\n",
                     encoding="utf-8")
     return path

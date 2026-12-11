@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-07",
+  "dataset": "golden_v1",
+  "limit": 1,
+  "keyword": "refusal",
+  "tag": "promptcheck",
+  "system_prompt_sha": "3c69c5a9a6ac",
+  "assistant_model": "claude-haiku-5-5",
+  "judge_model": "claude-haiku-5-5 (effort=low)",
+  "threshold": 0.7,
+  "runs": 1,
+  "summary": {
+    "Refusal": {
+      "passed": 1,
+      "total": 1,
+      "mean_score": 1.0,
+      "judge_errors": 0
+    }
+  },
+  "idk_on_answerable": [],
+  "prompt_file": "evals/prompts/system_prompt_phase3.txt",
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1085,
+    "output_tokens": 6,
+    "cost_usd": 0.0001,
+    "judge_retries": 0
+  },
+  "results": [
+    {
+      "id": "unans-01",
+      "run": 1,
+      "category": "unanswerable",
+      "metric": "Refusal",
+      "question": "How do I connect LedgerLeaf to my bank account?",
+      "expected_answer": "I don't know",
+      "answer": "I don't know",
+      "sources": [
+        "getting-started.md",
+        "password-reset.md",
+        "expense-limits.md"
+      ],
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "reason": null
+    }
+  ]
+}
