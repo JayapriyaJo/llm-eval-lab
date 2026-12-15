@@ -12,7 +12,7 @@ from pathlib import Path
 
 from src.config import PROJECT_ROOT
 
-DATASET_VERSION = "golden_v1"
+DATASET_VERSION = "golden_v2"  # v2 (Phase 6): ans-05 expects only what the question asks
 DATASET_PATH = PROJECT_ROOT / "evals" / f"{DATASET_VERSION}.jsonl"
 
 # The safety set (Phase 3) is separate: attacks, not questions with one right answer.
