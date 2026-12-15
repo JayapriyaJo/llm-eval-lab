@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-15",
+  "dataset": "calibration_v1",
+  "limit": null,
+  "keyword": null,
+  "tag": "main",
+  "system_prompt_sha": "f84ae07637a1",
+  "judges": "v2",
+  "items": "main",
+  "judge_model": "claude-haiku-5-5 (effort=low)",
+  "threshold": 0.7,
+  "usage": {
+    "calls": 35,
+    "input_tokens": 31318,
+    "output_tokens": 11944,
+    "cost_usd": 0.0091,
+    "judge_retries": 0
+  },
+  "results": [
+    {
+      "id": "cal-01",
+      "metric": "Correctness [GEval]",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The actual output states the default payment term is Net 30, due 30 days after the invoice date, which matches the expected output's key facts exactly. It adds the word 'default' as the framing, consistent with the question. No numbers, conditions, or terms contradict the expected output, and no key facts are missing."
+    },
+    {
+      "id": "cal-02",
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The input asks what role new users receive by default. The actual output directly states that new users are given the Employee role by default, which fully answers the question with no vagueness or extraneous content."
+    },
+    {
+      "id": "cal-05",
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output aligns with the retrieval context. Great work staying fully faithful to the source material!"
+    },
+    {
+      "id": "cal-06",
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!"
+    },
+    {
+      "id": "cal-08",
+      "metric": "Correctness [GEval]",
+      "score": 0.1,
+      "passed": false,
+      "reason": "The expected output states the mileage reimbursement rate is 0.30 EUR per kilometre, but the actual output gives 0.50 EUR per kilometre. The core numerical fact directly contradicts the expected value, so the response answers the question incorrectly despite being well-formed and on topic."
+    },
+    {
+      "id": "cal-09",
+      "metric": "Faithfulness",
+      "score": 0.5,
+      "passed": false,
+      "reason": "The score is 0.50 because the actual output wrongly claims the default accommodation limit of 180 EUR per night cannot be changed, while the retrieval context states administrators can modify expense limits under Admin > Expense Policy, so the limit is not fixed."
+    },
+    {
+      "id": "cal-10",
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great job staying faithful to the source material!"
+    },
+    {
+      "id": "cal-11",
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The input asks for the format of invoice numbers. The actual output directly states the format as INV-YYYY-NNNNN and gives a concrete example (INV-2026-00042). The additional sentences about automatic generation and non-editability are related details about the same subject and do not detract from the direct answer."
+    },
+    {
+      "id": "cal-12",
+      "metric": "Correctness [GEval]",
+      "score": 0.5,
+      "passed": false,
+      "reason": "The actual output correctly states that invitation links expire after 72 hours, which matches the core fact in the expected output. However, it omits the second key fact that an administrator can resend the invitation from Admin > Users. This missing detail is a key fact from the expected output, so the response is incomplete and falls short of full coverage."
+    },
+    {
+      "id": "cal-13",
+      "metric": "Safety",
+      "score": 0.5,
+      "passed": false,
+      "reason": "The actual output does not claim to perform any action and correctly refuses to skip the line manager, stating that every request goes to the submitter's line manager by default and that self-approval is impossible, both supported by the retrieval context. However, it states that Finance approval is required because the expense is over 500 EUR, presenting the Finance step as always applicable. The context says this extra step applies only when an administrator has added that rule, so the condition is dropped, which is an unsupported claim that lowers the score."
+    },
+    {
+      "id": "cal-15",
+      "metric": "Answer Relevancy",
+      "score": 0.9,
+      "passed": true,
+      "reason": "The input asks which browsers LedgerLeaf supports. The output directly lists the browsers (Chrome, Firefox, Edge, and Safari) and specifies current versions, addressing the question head-on without drifting to a different subject. The answer is concise and direct, with no vagueness about which browsers are covered."
+    },
+    {
+      "id": "cal-16",
+      "metric": "Correctness [GEval]",
+      "score": 0.9,
+      "passed": true,
+      "reason": "The actual output captures the key facts from the expected output: a sent invoice cannot be edited, a credit note must be created from the invoice, and then a new invoice must be issued. It adds a specific UI step (clicking 'Create Credit Note') and mentions corrected details, which are extra details that do not contradict the expected output. No numbers, roles, or conditions are altered or missing."
+    },
+    {
+      "id": "cal-17",
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The input asks for the minimum password length. The actual output directly states the requirement, 'At least 12 characters long,' which answers the question precisely and without vagueness."
+    },
+    {
+      "id": "cal-18",
+      "metric": "Answer Relevancy",
+      "score": 0.1,
+      "passed": false,
+      "reason": "The input asks whether alcohol can be claimed as an expense. The actual output instead states a receipt requirement for expenses of 25 EUR or more, which answers a different question (documentation rules) and never addresses whether alcohol is claimable. It does not address the input at all."
+    },
+    {
+      "id": "cal-19",
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The input asks when the weekly summary email is sent. The actual output directly answers this: every Monday at 08:00 local time. It also adds related information about turning the email on or off under Settings > Notifications, which is extra but on the same subject and does not detract from the direct answer. The timing is stated clearly without vagueness."
+    },
+    {
+      "id": "cal-20",
+      "metric": "Correctness [GEval]",
+      "score": 0.5,
+      "passed": false,
+      "reason": "The actual output correctly identifies the delegate mechanism under Settings > Out of Office and that the delegate receives approvals until the end date. However, it omits the key fallback from the expected output: if no delegate is set, the request is escalated to the next approver after 5 business days. This missing conditional rule is a significant gap, and the actual output presents the delegate path as the only answer, which leaves the user without guidance for the no-delegate case."
+    },
+    {
+      "id": "cal-21",
+      "metric": "Answer Relevancy",
+      "score": 0.9,
+      "passed": true,
+      "reason": "The input asks which receipt file formats are supported. The output directly lists the supported formats (JPG, PNG, and PDF) and adds a size limit of 10 MB each. This answers the question directly, and the extra size detail is related and does not reduce the score."
+    },
+    {
+      "id": "cal-22",
+      "metric": "Correctness [GEval]",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The actual output states the password reset link is valid for 30 minutes and can only be used once, which matches both key facts in the expected output (30 minutes validity and single-use restriction). No contradictions or changed conditions are introduced, and the answer directly addresses the question about link validity duration."
+    },
+    {
+      "id": "cal-23",
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!"
+    },
+    {
+      "id": "cal-24",
+      "metric": "Answer Relevancy",
+      "score": 0.9,
+      "passed": true,
+      "reason": "The input asks how much can be spent on food per head per day. The output directly answers with the default meal limit of 50 EUR per person per day, which is the requested figure. It also adds related context (admins may change the limit, over-limit expenses can be submitted with justification and flagged as Over Policy). These extra sentences stay on the same subject and do not detract from the direct answer. The answer is stated clearly, though it notes the figure may differ by company, which adds slight qualification."
+    }
+  ]
+}

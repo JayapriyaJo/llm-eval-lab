@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-15",
+  "dataset": "calibration_v1",
+  "limit": 3,
+  "keyword": null,
+  "tag": "main",
+  "system_prompt_sha": "f84ae07637a1",
+  "judges": "v1",
+  "items": "main",
+  "judge_model": "claude-haiku-5-5 (effort=low)",
+  "threshold": 0.7,
+  "usage": {
+    "calls": 8,
+    "input_tokens": 6042,
+    "output_tokens": 2080,
+    "cost_usd": 0.0016,
+    "judge_retries": 0
+  },
+  "results": [
+    {
+      "id": "cal-01",
+      "metric": "Correctness [GEval]",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The actual output states the key fact from the expected output: the default payment term is Net 30, due 30 days after the invoice date. It contains no contradictions and no missing conditions, and the extra wording 'is the default payment term' simply answers the question directly."
+    },
+    {
+      "id": "cal-02",
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements and fully addresses the input question about the default role given to new users. Nothing in the response strays from the question, so there is no reason for the score to be lower."
+    },
+    {
+      "id": "cal-05",
+      "metric": "Faithfulness",
+      "score": 0.6666666666666666,
+      "passed": false,
+      "reason": "The score is 0.67 because the actual output adds a condition that the retrieval context does not support: it ties the Finance approval requirement for expenses over 500 EUR to an administrator adding it under Admin > Approval Workflows. The context presents the 500 EUR Finance approval as a standing rule with no such condition, so this misrepresentation lowers the faithfulness score, though most of the output remains grounded in the context."
+    }
+  ]
+}
