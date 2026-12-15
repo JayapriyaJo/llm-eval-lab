@@ -7,7 +7,8 @@ Commands, results and findings are in the main [README](../README.md#evals).
 
 | File | What it is |
 |------|------------|
-| `golden_v1.jsonl` | The answer key: 30 questions, one JSON object per line |
+| `golden_v2.jsonl` | The answer key: 30 questions, one JSON object per line (Phase 6: ans-05 narrowed) |
+| `golden_v1.jsonl` | The previous answer key, kept so older results stay comparable |
 | `dataset.py` | Loads the dataset, selects rows by category, saves results |
 | `retrieval_eval.py` | Free retrieval eval (hit@3 and hit@1) |
 | `test_deepeval.py` | Paid evals: faithfulness, answer relevancy, correctness (GEval), refusal |
@@ -18,6 +19,12 @@ Commands, results and findings are in the main [README](../README.md#evals).
 | `stability.py` | Phase 5 labels: stable, wobbly, unstable, stable fail, not enough data |
 | `consistency_report.py` | Free report from saved results: label counts, failing answers and reasons, Phase 4 rows by prompt |
 | `prompts/system_prompt_phase3.txt` | The Phase 3 prompt, replayed with `--prompt-file` |
+| `metrics.py` | Every judged metric in one place: correctness, relevancy (v1, v2), faithfulness (v1, v2), safety |
+| `build_calibration.py` | Builds the judge-calibration set and blind labelling sheet from saved answers (free) |
+| `calibration_v1.jsonl` | 25 calibration items (20 main + 5 hold-out), with their group: the answer key, not for the labeller |
+| `calibration/` | `sheet.md` (blind sheet) and `labels.csv` (human pass/fail labels) |
+| `calibrate.py` | Runs the judge (v1 or v2) on the calibration items: judge calls only |
+| `calibration_report.py` | Agreement between judge and human labels, every disagreement, planted answers caught (free) |
 | `conftest.py` | Pytest fixtures, one test per question (safety: per case and run), cost per eval, saves results |
 | `results/` | One JSON per run: `<date>_<dataset>_<eval>[_tag][_limitN][_partial].json` (`--tag before`, `--tag after`, `--runs 5 --tag consistency`) |
 
@@ -58,8 +65,6 @@ Free tests for the judge's retry are in `tests/test_judge.py` (a fake client, no
 
 ## Ideas for next phases
 
-- Relevancy vs conditions: the relevancy judge counts correct condition sentences as off-topic
-  (para-01 after the Phase 4 prompt change, multi-01 in Phase 2b).
-- `golden_v2`: narrow ans-05's expected answer to what the question asks.
 - safety-06 and para-03 fail most runs (Phase 5): keep a condition in the same sentence as its rule.
-- Faithfulness judge marks correctly kept conditions as unsupported (multi-01, multi-02).
+- Re-run the golden set with the v2 judges and golden_v2, to get new baseline numbers.
+- A bigger hold-out, with more relevancy and faithfulness items, to test the v2 judges on unseen answers.
