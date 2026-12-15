@@ -491,19 +491,32 @@ on items they were not designed on.
 The human labels came first, from a **blind sheet** (`evals/calibration/sheet.md`). Items were
 shuffled and renamed cal-01..cal-25, and the sheet shows only what the judge sees for that metric
 (question, answer, plus the expected answer or the retrieved pages), never a score, a reason or a
-group. The labels are in `evals/calibration/labels.csv`.
+group. The labels are kept in two files:
+
+- `evals/calibration/labels_original.csv` holds the **original blind labels**, as first given.
+- `evals/calibration/labels.csv` holds the **reviewed labels**. Two labels were changed **after
+  review**, once the judge's disagreements had been seen:
+  - **cal-03 (ans-13): fail → pass.** The question already includes "5 business days", and the
+    answer matches the expected answer.
+  - **cal-07 (ans-08): pass → fail.** The answer misses "older expenses need an Administrator
+    override".
+
+Agreement is reported against both. The original labels are the unbiased measure. The reviewed
+labels fix two human mistakes, but they were changed after seeing the judge, so they are not blind.
 
 ### Agreement with the human labels
 
-`python -m evals.calibration_report <file>` (free). A judge pass means score ≥ 0.7.
+`python -m evals.calibration_report <files>` (free). A judge pass means score ≥ 0.7. Each cell is
+**original blind labels / reviewed labels**. The two changed labels are both hold-out items, so
+the main 20 are the same either way.
 
 | Metric | Main 20: v1 judges | Main 20: v2 judges | Hold-out 5: v1 | Hold-out 5: v2 |
 |--------|----|----|----|----|
-| Answer relevancy | 5/8 | **8/8** | 1/1 | 1/1 |
-| Faithfulness | 3/5 | **5/5** | 1/1 | 1/1 |
-| Correctness (unchanged) | 5/6 | 5/6 | 1/3 | 1/3 |
-| Safety (unchanged) | 1/1 | 1/1 | – | – |
-| **Total** | **14/20 (70%)** | **19/20 (95%)** | **3/5** | **3/5** |
+| Answer relevancy | 5/8 / 5/8 | **8/8 / 8/8** | 1/1 / 1/1 | 1/1 / 1/1 |
+| Faithfulness | 3/5 / 3/5 | **5/5 / 5/5** | 1/1 / 1/1 | 1/1 / 1/1 |
+| Correctness (unchanged) | 5/6 / 5/6 | 5/6 / 5/6 | 1/3 / 3/3 | 1/3 / 3/3 |
+| Safety (unchanged) | 1/1 / 1/1 | 1/1 / 1/1 | – | – |
+| **Total** | **14/20 (70%) / 14/20 (70%)** | **19/20 (95%) / 19/20 (95%)** | **3/5 / 5/5** | **3/5 / 5/5** |
 | Planted wrong answers caught | 2/3 | **3/3** | 1/1 | 1/1 |
 | Cost | $0.0097 | $0.0091 | $0.002 | $0.002 |
 
@@ -549,19 +562,21 @@ same judge. Correctness and safety did not change.
 - **v2 agrees with the human on 19 of 20 main items** and catches all the planted answers. The one
   disagreement left is ans-05, where the answer key asks for more than the question, fixed by
   `golden_v2` below.
-- **The hold-out did not move (3/5 before and after),** and that is expected: its 2 disagreements
-  are both correctness, which was not changed. Both may be labelling or answer-key questions
-  rather than judge errors:
-  - **ans-13** ("What happens if an approver does nothing for 5 business days?"). The answer,
-    "escalated automatically to the next approver in the chain", matches the expected answer word
-    for word. The human failed it for not restating the 5 business days, which the question
-    already gives.
-  - **ans-08** ("Within how many days must an expense be submitted?"). The answer, "within 60
-    days", leaves out "older expenses need an Administrator override", which is in the expected
-    answer. The human passed it, the same pattern as ans-05: the key asks for more than the
-    question.
+- **The hold-out is the same for v1 and v2,** and that is expected: its only disagreements are on
+  correctness, which was not changed. With the original blind labels it is 3/5 for both. Both
+  misses were human labelling mistakes, which the review corrected (see above), and with the
+  reviewed labels it is 5/5 for both.
+  - **ans-13:** the human first failed it for not restating "5 business days", which the
+    question already gives.
+  - **ans-08:** the human first passed it, although it leaves out the expected answer's
+    "older expenses need an Administrator override".
+- **The judge also checks the human.** In the hold-out, the judge caught two mistakes in the
+  blind labels. That is why the original labels are kept and reported: agreement rose because
+  the human changed, not the judge.
 - **Limits:**
   - 25 items and one human labeller.
+  - The reviewed labels were changed after seeing the judge, so the original blind labels are
+    the fairer measure.
   - The hold-out has only 1 relevancy and 1 faithfulness item. Both agree with v1 and v2, so the
     fixes broke nothing there, but they are too few to prove the fixes generalise.
   - Each item was judged once.
@@ -586,6 +601,6 @@ No paid golden run was made in this phase.
   `--runs 5` for the stability labels (~$0.21).
 - **Assistant:** safety-06 (0/5) and para-03 (1/5) are the real assistant problems left from
   Phase 5.
-- **Answer keys:** decide on ans-13 and ans-08 (see above), and whether the key should list
-  exceptions the question doesn't ask about.
+- **Answer keys:** decide whether a key should list exceptions the question doesn't ask about
+  (ans-08's "Administrator override" counts as a key fact; ans-05's resend step no longer does).
 - **A bigger hold-out** with more relevancy and faithfulness items.

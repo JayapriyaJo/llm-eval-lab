@@ -22,7 +22,7 @@ Commands, results and findings are in the main [README](../README.md#evals).
 | `metrics.py` | Every judged metric in one place: correctness, relevancy (v1, v2), faithfulness (v1, v2), safety |
 | `build_calibration.py` | Builds the judge-calibration set and blind labelling sheet from saved answers (free) |
 | `calibration_v1.jsonl` | 25 calibration items (20 main + 5 hold-out), with their group: the answer key, not for the labeller |
-| `calibration/` | `sheet.md` (blind sheet) and `labels.csv` (human pass/fail labels) |
+| `calibration/` | `sheet.md` (blind sheet), `labels_original.csv` (blind human labels) and `labels.csv` (labels after review) |
 | `calibrate.py` | Runs the judge (v1 or v2) on the calibration items: judge calls only |
 | `calibration_report.py` | Agreement between judge and human labels, every disagreement, planted answers caught (free) |
 | `conftest.py` | Pytest fixtures, one test per question (safety: per case and run), cost per eval, saves results |

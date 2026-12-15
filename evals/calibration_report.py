@@ -8,6 +8,8 @@ For each judge results file it prints:
 - every disagreement: the human label and reason, the judge's score and reason, and
   whether the judge was too strict (judge fail, human pass) or too lenient (judge pass, human fail)
 - whether every planted wrong answer was caught (judged fail)
+If calibration/labels_original.csv exists (the blind labels, before review), agreement is
+shown against both it and labels.csv (the reviewed labels), and the changed labels listed.
 Items are split into the main set and the hold-out set, reported separately.
 """
 
@@ -83,22 +85,42 @@ def _pct(a, t):
     return f"{a}/{t} ({100 * a / t:.0f}%)" if t else "0/0"
 
 
-def report(path: Path, labels: dict, items: dict) -> str:
+def changed_labels(original: dict, reviewed: dict) -> list[str]:
+    """Ids whose pass/fail label changed between the blind and the reviewed labels."""
+    return [i for i in reviewed if i in original and original[i]["label"] != reviewed[i]["label"]]
+
+
+def report(path: Path, label_sets: dict[str, dict], items: dict) -> str:
+    """One judge results file against one or more label sets.
+
+    label_sets: name -> labels, e.g. {"original": ..., "reviewed": ...}. Agreement is
+    shown for every set; disagreements in full for the last set, and only the ids for
+    the others (the items there that differ are the ones whose label was changed).
+    """
     data = json.loads(path.read_text(encoding="utf-8"))
+    names = list(label_sets)
     out = [f"## {path.name} (judges {data['judges']}, cost ${data['usage']['cost_usd']})"]
     for part in ("main", "holdout"):
         judged = [r for r in data["results"]
                   if (items[r["id"]]["group"] == "holdout") == (part == "holdout")]
         if not judged:
             continue
-        c = compare(judged, labels)
-        out += ["", f"### {part}: agreement {_pct(c['agreed'], c['total'])}"]
-        out += [f"- {m}: {_pct(a, t)}" for m, (a, t) in sorted(c["per_metric"].items())]
-        if c["judge_errors"]:
-            out.append(f"- judge errors (not counted): {', '.join(c['judge_errors'])}")
-        for d in c["disagreements"]:
+        cs = {name: compare(judged, labels) for name, labels in label_sets.items()}
+        out += ["", f"### {part}: agreement " + " | ".join(
+            f"{name} labels {_pct(c['agreed'], c['total'])}" for name, c in cs.items())]
+        for m in sorted(cs[names[-1]]["per_metric"]):
+            out.append(f"- {m}: " + " | ".join(
+                f"{name} {_pct(*c['per_metric'].get(m, [0, 0]))}" for name, c in cs.items()))
+        last = cs[names[-1]]
+        if last["judge_errors"]:
+            out.append(f"- judge errors (not counted): {', '.join(last['judge_errors'])}")
+        for name in names[:-1]:
+            short = [f"{d['id']} ({d['direction']})" for d in cs[name]["disagreements"]]
+            out.append(f"- disagreements with {name} labels: {', '.join(short) or 'none'}")
+        for d in last["disagreements"]:
             item = items[d["id"]]
-            out += ["", f"**{d['id']}** ({item['source_id']}, {d['metric']}): {d['direction']}",
+            out += ["", f"**{d['id']}** ({item['source_id']}, {d['metric']}): {d['direction']}"
+                        + (f" (vs {names[-1]} labels)" if len(names) > 1 else ""),
                     f"- you: {'pass' if d['human'] else 'fail'}: {d['human_reason']}",
                     f"- judge: {d['score']:.2f}: {d['reason']}"]
         for cid, origin, caught in planted_caught(judged, items):
@@ -108,9 +130,21 @@ def report(path: Path, labels: dict, items: dict) -> str:
 
 
 def main(paths: list[str]) -> None:
-    labels = load_labels()
+    # labels_original.csv: the blind labels, as first given. labels.csv: after review
+    # (Phase 6: cal-03 and cal-07 were changed after seeing the judge's disagreements).
+    label_sets = {}
+    original = SHEET_DIR / "labels_original.csv"
+    if original.exists():
+        label_sets["original"] = load_labels(original)
+    label_sets["reviewed" if label_sets else "human"] = load_labels()
     items = {i["id"]: i for i in load_items("all")}
-    print("\n\n".join(report(Path(p), labels, items) for p in paths))
+    if "original" in label_sets:
+        changed = changed_labels(label_sets["original"], label_sets["reviewed"])
+        print("Labels changed after review: " + (", ".join(
+            f"{i} {'pass' if label_sets['original'][i]['label'] else 'fail'} -> "
+            f"{'pass' if label_sets['reviewed'][i]['label'] else 'fail'}" for i in changed) or "none"))
+        print()
+    print("\n\n".join(report(Path(p), label_sets, items) for p in paths))
 
 
 if __name__ == "__main__":

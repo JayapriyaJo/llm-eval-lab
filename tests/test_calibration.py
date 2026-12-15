@@ -43,10 +43,19 @@ def test_sheet_is_blind():
     assert sheet == (SHEET_DIR / "sheet.md").read_text(encoding="utf-8")
 
 
-def test_labels_file_lists_every_item():
-    lines = (SHEET_DIR / "labels.csv").read_text(encoding="utf-8").splitlines()
-    assert lines[0] == "id,metric,label,reason"
-    assert [line.split(",")[0] for line in lines[1:]] == [i["id"] for i in _saved_items()]
+def test_labels_files_list_every_item():
+    # labels_original.csv: the blind labels; labels.csv: after review
+    for name in ("labels_original.csv", "labels.csv"):
+        lines = (SHEET_DIR / name).read_text(encoding="utf-8").splitlines()
+        assert lines[0] == "id,metric,label,reason", name
+        assert [line.split(",")[0] for line in lines[1:]] == [i["id"] for i in _saved_items()]
+
+
+def test_only_cal03_and_cal07_changed_after_review():
+    from evals.calibration_report import changed_labels, load_labels
+    original = load_labels(SHEET_DIR / "labels_original.csv")
+    reviewed = load_labels(SHEET_DIR / "labels.csv")
+    assert changed_labels(original, reviewed) == ["cal-03", "cal-07"]
 
 
 # --- the comparison with human labels (evals/calibration_report.py) ---
