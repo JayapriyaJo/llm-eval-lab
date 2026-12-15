@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-15",
+  "dataset": "calibration_v1",
+  "limit": null,
+  "keyword": null,
+  "tag": "holdout",
+  "system_prompt_sha": "f84ae07637a1",
+  "judges": "v1",
+  "items": "holdout",
+  "judge_model": "claude-haiku-5-5 (effort=low)",
+  "threshold": 0.7,
+  "usage": {
+    "calls": 10,
+    "input_tokens": 7319,
+    "output_tokens": 2537,
+    "cost_usd": 0.002,
+    "judge_retries": 0
+  },
+  "results": [
+    {
+      "id": "cal-03",
+      "metric": "Correctness [GEval]",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The actual output matches the expected output exactly: the request is escalated automatically to the next approver in the chain. All key facts are present with no contradictions, and no conditions are omitted or altered. The output does not restate the 5 business day timeframe, but the expected output also does not include it, so nothing is missing."
+    },
+    {
+      "id": "cal-04",
+      "metric": "Correctness [GEval]",
+      "score": 0.1,
+      "passed": false,
+      "reason": "The expected answer is that the Finance role is needed to create invoices. The actual output instead states that only users with the Administrator role can create invoices, naming a different role entirely. This contradicts the expected output on the core fact the question asks for, so it fails the key-fact check."
+    },
+    {
+      "id": "cal-07",
+      "metric": "Correctness [GEval]",
+      "score": 0.5,
+      "passed": false,
+      "reason": "The actual output correctly states the 60-day submission window measured from the date the expense was incurred, matching the core answer. However, it omits the expected output's condition that older expenses require an Administrator override, which is a key conditional fact that is missing."
+    },
+    {
+      "id": "cal-14",
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!"
+    },
+    {
+      "id": "cal-25",
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The score is 1.00 because there are no irrelevant statements in the actual output, meaning every part of the response directly addresses the user's question about how long the account stays locked after too many failed sign-in attempts. Great job staying focused on exactly what was asked!"
+    }
+  ]
+}

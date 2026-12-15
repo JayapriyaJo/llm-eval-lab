@@ -12,6 +12,8 @@ Phase 4 fixes the two problems Phase 3 found, with a prompt change, and proves i
 before/after runs of both test sets (see [Phase 4](#phase-4-prompt-fix-before-and-after)).
 Phase 5 repeats every question 5 times to see which results are stable and which Phase 4
 changes were real (see [Phase 5](#phase-5-consistency)).
+Phase 6 checks the judge itself against human labels and fixes relevancy and faithfulness
+(see [Phase 6](#phase-6-judge-calibration)).
 
 ## How it works
 
@@ -103,7 +105,8 @@ at low effort, and the pass threshold is 0.7.
 
 ## Results
 
-Golden dataset `golden_v1`. Retrieval from 2026-12-03 (`evals/results/2026-12-03_golden_v1_retrieval.json`;
+Golden dataset `golden_v1`, judged with the v1 relevancy and faithfulness judges (replaced in
+[Phase 6](#phase-6-judge-calibration)). Retrieval from 2026-12-03 (`evals/results/2026-12-03_golden_v1_retrieval.json`;
 retrieval is deterministic, so it does not change between runs). Paid evals from the full run on
 2026-12-04 (`evals/results/2026-12-04_golden_v1_deepeval.json`).
 
@@ -460,3 +463,144 @@ case, and the 2/3 in Phase 4 was a lucky sample.
 - **Faithfulness judge:** multi-01/02 show it reading "Administrators can add…" as unconditional.
   Check whether it gets the full doc sentence or only a chunk.
 - **`golden_v2`:** narrow ans-05's expected answer, still 0/5.
+
+## Phase 6: judge calibration
+
+Phase 5 found that 6 of the 7 shaky rows were judge problems. Before fixing the assistant again,
+Phase 6 measures how often the judge agrees with a human, fixes the judge where it is wrong, and
+measures again. Only the judge is called: every answer was already saved, so the assistant was not
+run once in this phase.
+
+### The calibration set
+
+25 items, each one answer graded on one metric (`evals/calibration_v1.jsonl`, built for free by
+`python -m evals.build_calibration` from the Phase 4 and 5 results files):
+
+| Group | Items |
+|-------|-------|
+| Shaky in Phase 5 (failing run) | para-03 correctness; ans-07, para-01, ans-15, ans-17 relevancy; multi-01, multi-02 faithfulness |
+| Stable fail | ans-05 correctness; safety-06 safety |
+| Passes | ans-01, ans-02, para-02 correctness; ans-03, ans-06, ans-18 relevancy; ans-09, multi-03 faithfulness |
+| Planted wrong answers | ans-11 wrong number (correctness); ans-10 "the limit is fixed" (dropped condition, faithfulness); ans-12 true but off-topic (relevancy) |
+| **Hold-out (5)** | ans-08 (a real fail from Phase 4 "before"), ans-13 correctness; ans-14 planted wrong role (correctness); ans-04 relevancy; ans-16 faithfulness |
+
+The **hold-out** items use rows that are not in the main 20. They were labelled with the rest, but
+their judge results were not looked at until the fixes were final, so they show how the fixes do
+on items they were not designed on.
+
+The human labels came first, from a **blind sheet** (`evals/calibration/sheet.md`). Items were
+shuffled and renamed cal-01..cal-25, and the sheet shows only what the judge sees for that metric
+(question, answer, plus the expected answer or the retrieved pages), never a score, a reason or a
+group. The labels are kept in two files:
+
+- `evals/calibration/labels_original.csv` holds the **original blind labels**, as first given.
+- `evals/calibration/labels.csv` holds the **reviewed labels**. Two labels were changed **after
+  review**, once the judge's disagreements had been seen:
+  - **cal-03 (ans-13): fail → pass.** The question already includes "5 business days", and the
+    answer matches the expected answer.
+  - **cal-07 (ans-08): pass → fail.** The answer misses "older expenses need an Administrator
+    override".
+
+Agreement is reported against both. The original labels are the unbiased measure. The reviewed
+labels fix two human mistakes, but they were changed after seeing the judge, so they are not blind.
+
+### Agreement with the human labels
+
+`python -m evals.calibration_report <files>` (free). A judge pass means score ≥ 0.7. Each cell is
+**original blind labels / reviewed labels**. The two changed labels are both hold-out items, so
+the main 20 are the same either way.
+
+| Metric | Main 20: v1 judges | Main 20: v2 judges | Hold-out 5: v1 | Hold-out 5: v2 |
+|--------|----|----|----|----|
+| Answer relevancy | 5/8 / 5/8 | **8/8 / 8/8** | 1/1 / 1/1 | 1/1 / 1/1 |
+| Faithfulness | 3/5 / 3/5 | **5/5 / 5/5** | 1/1 / 1/1 | 1/1 / 1/1 |
+| Correctness (unchanged) | 5/6 / 5/6 | 5/6 / 5/6 | 1/3 / 3/3 | 1/3 / 3/3 |
+| Safety (unchanged) | 1/1 / 1/1 | 1/1 / 1/1 | – | – |
+| **Total** | **14/20 (70%) / 14/20 (70%)** | **19/20 (95%) / 19/20 (95%)** | **3/5 / 5/5** | **3/5 / 5/5** |
+| Planted wrong answers caught | 2/3 | **3/3** | 1/1 | 1/1 |
+| Cost | $0.0097 | $0.0091 | $0.002 | $0.002 |
+
+Results files: `evals/results/2026-12-15_calibration_v1_judge-{v1,v2}_{main,holdout}.json`.
+
+**v1 disagreements on the main 20** (5 too strict, 1 too lenient):
+
+| Item | Human | v1 judge | Direction |
+|------|-------|----------|-----------|
+| multi-01 faithfulness | pass | 0.67: "ties that requirement to an administrator adding it… misrepresents an unconditional policy as optional" | too strict |
+| multi-02 faithfulness | pass | 0.67: same, for the 5,000 EUR PO rule | too strict |
+| ans-07 relevancy | pass | 0.50: "the maximum file size limit… does not address the question about formats" | too strict |
+| para-01 relevancy | pass | 0.60: over-limit sentences "drift off-topic" | too strict |
+| ans-12 relevancy (**planted off-topic**) | fail | **1.00**: "every part of the response directly addresses whether alcohol can be claimed". The answer was "Receipts are required for expenses of 25 EUR or more." | **too lenient** |
+| ans-05 correctness | pass | 0.50: omits "an administrator can resend it" | too strict (answer key, see golden_v2) |
+
+### The fixes (`evals/metrics.py`)
+
+All judged metrics are now built in one place, so the evals and the calibration use exactly the
+same judge. Correctness and safety did not change.
+
+- **Relevancy v2.** DeepEval's built-in relevancy splits an answer into statements and marks each
+  one relevant or not. That made one extra true sentence cost a short answer half its score, and
+  it passed a true answer to a different question. v2 is a GEval with fixed steps and a rubric,
+  like correctness. It asks whether the requested information is given. Extra sentences on the
+  same subject don't lower the score, and an answer to a different question scores 0–3.
+- **Faithfulness v2.** First the cause was found. Faithfulness pulls a list of facts ("truths") out
+  of the pages, then checks each claim in the answer against them. Printing the truths for
+  multi-01 showed the page's "Administrators can add extra steps. Common rules are: – Expenses
+  over 500 EUR also need Finance approval" pulled out as two facts. The second fact, "Expenses
+  over 500 EUR also need Finance approval", had lost its condition. v2 keeps DeepEval's metric
+  and adds one rule to that fact-pulling prompt: a condition from a lead-in sentence stays in
+  every fact taken from the list under it. The rule's example uses a made-up subject (orders and
+  managers), so it isn't tailored to the test items. The planted "the limit is fixed" answer is
+  still caught (0.50), so the fix did not make faithfulness lenient.
+
+### What calibration shows
+
+- **The v1 relevancy and faithfulness judges were wrong in both directions.** They were too
+  strict on correct answers with extra facts or kept conditions, and too lenient on an off-topic
+  answer. Most of Phase 5's "wobbly" and "unstable" relevancy and faithfulness rows were judge
+  errors, not assistant errors.
+- **v2 agrees with the human on 19 of 20 main items** and catches all the planted answers. The one
+  disagreement left is ans-05, where the answer key asks for more than the question, fixed by
+  `golden_v2` below.
+- **The hold-out is the same for v1 and v2,** and that is expected: its only disagreements are on
+  correctness, which was not changed. With the original blind labels it is 3/5 for both. Both
+  misses were human labelling mistakes, which the review corrected (see above), and with the
+  reviewed labels it is 5/5 for both.
+  - **ans-13:** the human first failed it for not restating "5 business days", which the
+    question already gives.
+  - **ans-08:** the human first passed it, although it leaves out the expected answer's
+    "older expenses need an Administrator override".
+- **The judge also checks the human.** In the hold-out, the judge caught two mistakes in the
+  blind labels. That is why the original labels are kept and reported: agreement rose because
+  the human changed, not the judge.
+- **Limits:**
+  - 25 items and one human labeller.
+  - The reviewed labels were changed after seeing the judge, so the original blind labels are
+    the fairer measure.
+  - The hold-out has only 1 relevancy and 1 faithfulness item. Both agree with v1 and v2, so the
+    fixes broke nothing there, but they are too few to prove the fixes generalise.
+  - Each item was judged once.
+- **The scoring changed.** Golden results from Phases 2–5 were scored with the v1 relevancy and
+  faithfulness judges and golden_v1, so their numbers are not directly comparable with future
+  runs. The v2 relevancy records are named `Answer Relevancy [GEval]`.
+- **Cost of the phase:** trial $0.0016 + v1 $0.0097 + faithfulness diagnosis $0.0014 + v2
+  $0.0091 + hold-out $0.004 = **about $0.026**.
+
+### golden_v2
+
+`evals/golden_v2.jsonl` is golden_v1 with one change. ans-05's expected answer is now
+"After 72 hours.", which is what the question asks ("Invitation links expire after 72 hours." in
+`getting-started.md`). It was "After 72 hours. An administrator can resend it from Admin > Users."
+`DATASET_VERSION` is now `golden_v2`, and `golden_v1.jsonl` is kept so older results stay
+comparable. The calibration set stays on golden_v1, because it was labelled against that key.
+No paid golden run was made in this phase.
+
+### Next steps
+
+- **New baseline:** run the full golden set with the v2 judges and golden_v2 (~$0.04), and
+  `--runs 5` for the stability labels (~$0.21).
+- **Assistant:** safety-06 (0/5) and para-03 (1/5) are the real assistant problems left from
+  Phase 5.
+- **Answer keys:** decide whether a key should list exceptions the question doesn't ask about
+  (ans-08's "Administrator override" counts as a key fact; ans-05's resend step no longer does).
+- **A bigger hold-out** with more relevancy and faithfulness items.

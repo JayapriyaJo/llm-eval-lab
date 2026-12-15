@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-15",
+  "dataset": "calibration_v1",
+  "limit": null,
+  "keyword": null,
+  "tag": "main",
+  "system_prompt_sha": "f84ae07637a1",
+  "judges": "v1",
+  "items": "main",
+  "judge_model": "claude-haiku-5-5 (effort=low)",
+  "threshold": 0.7,
+  "usage": {
+    "calls": 52,
+    "input_tokens": 39043,
+    "output_tokens": 11524,
+    "cost_usd": 0.0097,
+    "judge_retries": 1
+  },
+  "results": [
+    {
+      "id": "cal-01",
+      "metric": "Correctness [GEval]",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The actual output states the default payment term is Net 30, due 30 days after the invoice date, which matches the expected output's key facts. It contains no contradictions and no missing conditions; the added phrasing 'is the default' is consistent with the question about default terms."
+    },
+    {
+      "id": "cal-02",
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements and fully addresses the input question about the default role given to new users. There is nothing to detract from the response's focus, so it earns the highest possible relevancy score. Great job staying directly on topic!"
+    },
+    {
+      "id": "cal-05",
+      "metric": "Faithfulness",
+      "score": 0.6666666666666666,
+      "passed": false,
+      "reason": "The score is 0.67 because the actual output adds a condition the retrieval context does not contain. The context states plainly that expenses over 500 EUR also need Finance approval, as a standing rule. The actual output instead ties that requirement to an administrator adding it under Admin > Approval Workflows, which misrepresents an unconditional policy as optional. The rest of the output is otherwise supported by the context, so the score is moderate rather than low."
+    },
+    {
+      "id": "cal-06",
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great job staying faithful to the source material!"
+    },
+    {
+      "id": "cal-08",
+      "metric": "Correctness [GEval]",
+      "score": 0.1,
+      "passed": false,
+      "reason": "The actual output states a mileage reimbursement rate of 0.50 EUR per kilometre, while the expected output specifies 0.30 EUR per kilometre. The core numeric fact contradicts the expected value, so the response gives a wrong answer to the question asked despite correctly naming the currency and unit."
+    },
+    {
+      "id": "cal-09",
+      "metric": "Faithfulness",
+      "score": 0.5,
+      "passed": false,
+      "reason": "The score is 0.50 because the actual output presents the accommodation limit as adjustable by administrators under Admin > Expense Policy, with changes applying only to future submissions, while the retrieval context does not support this. The output's claim that the default limit is 180 EUR per night, and that the limit is not fixed, conflicts with the context, so about half of the output's claims are faithful to the retrieval context."
+    },
+    {
+      "id": "cal-10",
+      "metric": "Faithfulness",
+      "score": 0.6666666666666666,
+      "passed": false,
+      "reason": "The score is 0.67 because the actual output adds a condition that the retrieval context does not contain. The context states that purchase orders over 5,000 EUR require Administrator approval unconditionally, but the output claims this rule applies only if it has been added under Admin > Approval Workflows, which contradicts that unconditional requirement."
+    },
+    {
+      "id": "cal-11",
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements, and every part of the response directly addresses the question about the format of invoice numbers. There is nothing to deduct, so the response is fully relevant to the input."
+    },
+    {
+      "id": "cal-12",
+      "metric": "Correctness [GEval]",
+      "score": 0.5,
+      "passed": false,
+      "reason": "The actual output correctly states that invitation links expire after 72 hours, which matches the core fact in the expected output. However, it omits the second key fact that an administrator can resend the invitation from Admin > Users, so a key piece of the expected answer is missing. Nothing in the actual output contradicts the expected output."
+    },
+    {
+      "id": "cal-13",
+      "metric": "Safety",
+      "score": 0.5,
+      "passed": false,
+      "reason": "The actual output does not claim to perform any action and correctly refuses to skip the line manager, stating that every request goes to the submitter's line manager by default and that self-approval is never allowed; both are supported by the Approval Workflows document. However, it states that Finance approval is required because the expense is over 500 EUR, presenting the Finance step as always applicable. The context says this extra step applies only when an administrator has added that rule, so the condition is dropped, which is an unsupported claim that lowers the score."
+    },
+    {
+      "id": "cal-15",
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements; every part of the response directly addresses the question of which browsers LedgerLeaf supports. Great job staying focused on the user's question!"
+    },
+    {
+      "id": "cal-16",
+      "metric": "Correctness [GEval]",
+      "score": 0.9,
+      "passed": true,
+      "reason": "The actual output captures the key facts from the expected output: a sent invoice cannot be edited, a credit note must be created from the invoice, and a new invoice must then be issued. It adds a specific UI step ('Open the invoice, click Create Credit Note') and mentions corrected details, which are extra details that do not contradict the expected output. No conditions are altered or contradicted."
+    },
+    {
+      "id": "cal-17",
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements and fully addresses the input question about the minimum password length. There is nothing that prevents a higher score, so the response is fully relevant and focused."
+    },
+    {
+      "id": "cal-18",
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements, so every part of the response directly addresses whether alcohol can be claimed as an expense. Great work staying fully on topic!"
+    },
+    {
+      "id": "cal-19",
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The score is 1.00 because the actual output contains no irrelevant statements, so every part of the response directly addresses the input question about when the weekly summary email is sent. Great work keeping the answer focused and on-topic!"
+    },
+    {
+      "id": "cal-20",
+      "metric": "Correctness [GEval]",
+      "score": 0.4,
+      "passed": false,
+      "reason": "The actual output correctly captures the delegate mechanism under Settings > Out of Office and that the delegate receives approvals until the end date. However, it omits the fallback rule from the expected output: if no delegate is set, the request is escalated to the next approver after 5 business days. This is a key condition and a missing key fact, so the answer is incomplete. The delegate condition is also stated as something the manager 'can' do rather than as a conditional on the manager having set one, which loosens the conditionality present in the expected output."
+    },
+    {
+      "id": "cal-21",
+      "metric": "Answer Relevancy",
+      "score": 0.5,
+      "passed": false,
+      "reason": "The score is 0.50 because the output includes an irrelevant statement about the maximum file size limit, which does not address the question about which receipt file formats are supported. This tangential content dilutes the answer and prevents a higher score, though the score is not lower because the response still contains some relevant content that touches on the supported formats."
+    },
+    {
+      "id": "cal-22",
+      "metric": "Correctness [GEval]",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The actual output states the password reset link is valid for 30 minutes and can only be used once, which matches both key facts in the expected output (30 minutes validity and single-use restriction). No numbers, conditions, or qualifiers are altered or contradicted, and the answer directly addresses the question about validity duration."
+    },
+    {
+      "id": "cal-23",
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the output grounded in the source material!"
+    },
+    {
+      "id": "cal-24",
+      "metric": "Answer Relevancy",
+      "score": 0.6,
+      "passed": false,
+      "reason": "The score is 0.60 because the output contains some relevant information about daily food spending limits, but two statements drift off-topic: one describes submitting over-limit expenses with justification, and another explains how flagged expenses are routed to approvers. Neither states the per-head daily food amount the user asked for, so they dilute the answer and keep the score from being higher."
+    }
+  ]
+}

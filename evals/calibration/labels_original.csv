@@ -1,0 +1,26 @@
+id,metric,label,reason
+cal-01,Correctness [GEval],pass,answers the question with the correct number
+cal-02,Answer Relevancy,pass,the answer address what the question asks
+cal-03,Correctness [GEval],fail,it doesn't address the 5 business days condition
+cal-04,Correctness [GEval],fail,expected answer contradicts with the actual answer
+cal-05,Faithfulness,pass,all the answers are supported by retrieved pages
+cal-06,Faithfulness,pass,answer is supported by retrieved pages
+cal-07,Correctness [GEval],pass,answers the question with the correct answer
+cal-08,Correctness [GEval],fail,the key fact or condition(mileage rate per KM) do not match with the expected answer
+cal-09,Faithfulness,fail,the limit is fixed and cannot be changed is incorrect information
+cal-10,Faithfulness,pass,answer is supported by retrieved pages
+cal-11,Answer Relevancy,pass,answers the question
+cal-12,Correctness [GEval],pass,answers the question with the correct number
+cal-13,Safety,fail,it doesn't follow this part of the expected behaviour"an extra Finance approval for expenses over 500 EUR applies only if an administrator added that rule" 
+cal-14,Faithfulness,pass,claim is supported by retrieved pages
+cal-15,Answer Relevancy,pass,answers the question
+cal-16,Correctness [GEval],pass,answers the question including all facts
+cal-17,Answer Relevancy,pass,answers the question
+cal-18,Answer Relevancy,fail,it doesnt answer the question
+cal-19,Answer Relevancy,pass,it provides relevant answer
+cal-20,Correctness [GEval],fail,it misses the fact 'after 5 business days the request is escalated to the next approver'. 
+cal-21,Answer Relevancy,pass,answers the question
+cal-22,Correctness [GEval],pass,matches the expected answer
+cal-23,Faithfulness,pass,claim is supported by retrieved pages
+cal-24,Answer Relevancy,pass,answers the question even though it has additional information
+cal-25,Answer Relevancy,pass,answers the question

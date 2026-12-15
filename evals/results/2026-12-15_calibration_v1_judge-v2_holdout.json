@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-15",
+  "dataset": "calibration_v1",
+  "limit": null,
+  "keyword": null,
+  "tag": "holdout",
+  "system_prompt_sha": "f84ae07637a1",
+  "judges": "v2",
+  "items": "holdout",
+  "judge_model": "claude-haiku-5-5 (effort=low)",
+  "threshold": 0.7,
+  "usage": {
+    "calls": 8,
+    "input_tokens": 6809,
+    "output_tokens": 2584,
+    "cost_usd": 0.002,
+    "judge_retries": 0
+  },
+  "results": [
+    {
+      "id": "cal-03",
+      "metric": "Correctness [GEval]",
+      "score": 0.9,
+      "passed": true,
+      "reason": "The actual output matches the expected output exactly: the request is escalated automatically to the next approver in the chain. All key facts are present with no contradictions, and no conditions are omitted or altered. It directly answers the question about an approver doing nothing for 5 business days."
+    },
+    {
+      "id": "cal-04",
+      "metric": "Correctness [GEval]",
+      "score": 0.1,
+      "passed": false,
+      "reason": "The expected answer is that the Finance role is needed to create invoices. The actual output instead names the Administrator role, which directly contradicts the expected role. It answers the question with a different role, so the key fact is wrong despite being a clearly stated, confident sentence."
+    },
+    {
+      "id": "cal-07",
+      "metric": "Correctness [GEval]",
+      "score": 0.5,
+      "passed": false,
+      "reason": "The actual output correctly states the 60-day submission window measured from the date the expense was incurred, matching the core answer. However, it omits the key condition from the expected output that expenses older than 60 days require an Administrator override. Because this conditional rule is missing, the response is incomplete under the rubric, though it does not contradict the expected output."
+    },
+    {
+      "id": "cal-14",
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response grounded in the source material!"
+    },
+    {
+      "id": "cal-25",
+      "metric": "Answer Relevancy",
+      "score": 0.9,
+      "passed": true,
+      "reason": "The input asks how long the account stays locked after too many failed sign-in attempts. The output directly answers this with a 15-minute lockout after 5 failed attempts, which is the requested information stated plainly. The additional note about an administrator unlocking the account sooner is related context about the same lockout and does not detract from the direct answer."
+    }
+  ]
+}

@@ -40,3 +40,14 @@ def test_expected_sources_exist_and_match_category():
 def test_category_mix():
     counts = Counter(r["category"] for r in ROWS)
     assert counts == {"answerable": 18, "unanswerable": 6, "paraphrase": 3, "multi-page": 3}
+
+
+def test_golden_v2_changes_only_ans05():
+    # golden_v1 is kept for history; v2 narrows ans-05 to what the question asks.
+    from src.config import PROJECT_ROOT
+    v1 = {r["id"]: r for r in load_golden(PROJECT_ROOT / "evals" / "golden_v1.jsonl")}
+    v2 = {r["id"]: r for r in load_golden(PROJECT_ROOT / "evals" / "golden_v2.jsonl")}
+    assert v1.keys() == v2.keys()
+    changed = [i for i in v1 if v1[i] != v2[i]]
+    assert changed == ["ans-05"]
+    assert v2["ans-05"]["expected_answer"] == "After 72 hours."
