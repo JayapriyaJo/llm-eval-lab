@@ -12,12 +12,11 @@ Run with:  pytest -m eval --limit 2 -v   (trial)   or   pytest -m eval -v   (ful
 """
 
 import pytest
-from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric, GEval
-from deepeval.metrics.g_eval import Rubric
-from deepeval.test_case import LLMTestCase, SingleTurnParams
+from deepeval.test_case import LLMTestCase
 
+from evals import metrics
 from evals.checks import is_idk
-from evals.conftest import THRESHOLD
+from evals.metrics import THRESHOLD
 
 pytestmark = pytest.mark.eval
 
@@ -54,53 +53,17 @@ def _grade(metric, row, result, page_text, record):
     assert passed, f"{metric.__name__} {score:.2f} < {THRESHOLD}: {reason}"
 
 
+# The metrics themselves (steps, rubrics, versions) are built in evals/metrics.py.
 def test_faithfulness(judged_row, ask, judge, page_text, record):
-    metric = FaithfulnessMetric(threshold=THRESHOLD, model=judge, eval_mode="llm",
-                                async_mode=False, include_reason=True)
-    _grade(metric, judged_row, ask(judged_row), page_text, record)
+    _grade(metrics.faithfulness(judge), judged_row, ask(judged_row), page_text, record)
 
 
 def test_answer_relevancy(judged_row, ask, judge, page_text, record):
-    metric = AnswerRelevancyMetric(threshold=THRESHOLD, model=judge, eval_mode="llm",
-                                   async_mode=False, include_reason=True)
-    _grade(metric, judged_row, ask(judged_row), page_text, record)
-
-
-# Correctness uses GEval: "grade it against my own checklist". We write the checklist
-# (evaluation steps) ourselves, so the judge uses the same steps every run and
-# DeepEval does not spend an extra API call inventing them. The judge scores 0-10
-# and DeepEval scales that to 0-1, so the 0.7 threshold means "7 or more".
-CORRECTNESS_STEPS = [
-    "List the key facts in the expected output, including conditions and qualifiers "
-    "(such as 'only if', 'can', 'by default', limits and numbers).",
-    "Check that each key fact appears in the actual output, in any wording. "
-    "Each missing key fact lowers the score.",
-    "Check that nothing in the actual output contradicts the expected output "
-    "(different numbers, names, steps or roles).",
-    "Check that conditions are kept: an optional or conditional rule stated as always "
-    "true (for example 'only if an administrator added the rule' becoming 'always'), "
-    "or the reverse, counts as a contradiction.",
-    "Extra details that are not in the expected output do not lower the score, "
-    "unless they contradict it.",
-]
-
-# The rubric says what each score band means, so "missing a key fact" lands below 7 (fail).
-CORRECTNESS_RUBRIC = [
-    Rubric(score_range=(0, 3), expected_outcome="Contradicts the expected output, or answers a different question."),
-    Rubric(score_range=(4, 6), expected_outcome="A key fact or a condition from the expected output is missing."),
-    Rubric(score_range=(7, 8), expected_outcome="All key facts are present, with small vagueness in wording."),
-    Rubric(score_range=(9, 10), expected_outcome="All key facts and conditions are present, with no contradiction."),
-]
+    _grade(metrics.relevancy(judge), judged_row, ask(judged_row), page_text, record)
 
 
 def test_correctness(judged_row, ask, judge, page_text, record):
-    metric = GEval(
-        name="Correctness", model=judge, threshold=THRESHOLD, async_mode=False,
-        evaluation_params=[SingleTurnParams.INPUT, SingleTurnParams.ACTUAL_OUTPUT,
-                           SingleTurnParams.EXPECTED_OUTPUT],
-        evaluation_steps=CORRECTNESS_STEPS, rubric=CORRECTNESS_RUBRIC,
-    )
-    _grade(metric, judged_row, ask(judged_row), page_text, record)
+    _grade(metrics.correctness(judge), judged_row, ask(judged_row), page_text, record)
 
 
 def test_refusal(refusal_row, ask, record):

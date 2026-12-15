@@ -47,3 +47,53 @@ def test_labels_file_lists_every_item():
     lines = (SHEET_DIR / "labels.csv").read_text(encoding="utf-8").splitlines()
     assert lines[0] == "id,metric,label,reason"
     assert [line.split(",")[0] for line in lines[1:]] == [i["id"] for i in _saved_items()]
+
+
+# --- the comparison with human labels (evals/calibration_report.py) ---
+
+from evals.calibration_report import TOO_LENIENT, TOO_STRICT, compare, load_labels  # noqa: E402
+
+LABELS = {"a": {"label": True, "reason": "ok"}, "b": {"label": False, "reason": "wrong"},
+          "c": {"label": True, "reason": "ok"}, "d": {"label": True, "reason": "ok"}}
+
+
+def _r(cid, metric, passed, score=0.5):
+    return {"id": cid, "metric": metric, "passed": passed, "score": score, "reason": "r"}
+
+
+def test_agreement_and_direction():
+    judged = [_r("a", "M1", True), _r("b", "M1", True), _r("c", "M2", False)]
+    c = compare(judged, LABELS)
+    assert (c["agreed"], c["total"]) == (1, 3)
+    assert c["per_metric"] == {"M1": [1, 2], "M2": [0, 1]}
+    assert {d["id"]: d["direction"] for d in c["disagreements"]} == {
+        "b": TOO_LENIENT,  # judge passed, human failed
+        "c": TOO_STRICT,   # judge failed, human passed
+    }
+
+
+def test_judge_error_is_not_counted_as_agreement_or_disagreement():
+    c = compare([_r("a", "M1", True), _r("d", "M1", None, score=None)], LABELS)
+    assert (c["agreed"], c["total"], c["judge_errors"]) == (1, 1, ["d"])
+
+
+def test_labels_reader_rejoins_unquoted_comma(tmp_path):
+    f = tmp_path / "labels.csv"
+    f.write_text("id,metric,label,reason\ncal-01,M,Pass,fine, with extra\ncal-02,M,,\n")
+    assert load_labels(f) == {"cal-01": {"label": True, "reason": "fine, with extra"}}
+
+
+# --- the Phase 6 judge fixes (evals/metrics.py) ---
+
+def test_faithfulness_v2_keeps_conditions_in_truths_prompt():
+    from evals.metrics import KEEP_CONDITIONS_RULE, _faithfulness_template
+    prompt = _faithfulness_template().generate_truths(
+        retrieval_context="PAGE", extraction_limit=None, multimodal=False, strict=False)
+    assert KEEP_CONDITIONS_RULE in prompt
+    assert prompt.index(KEEP_CONDITIONS_RULE) < prompt.index("PAGE")
+
+
+def test_evals_use_the_v2_judges():
+    from evals import metrics
+    assert metrics.relevancy is metrics.relevancy_v2
+    assert metrics.faithfulness is metrics.faithfulness_v2

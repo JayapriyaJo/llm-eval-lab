@@ -23,7 +23,7 @@ from src.config import DOCS_DIR, MODEL  # noqa: E402  (also loads .env)
 from src.rag import answer_question  # noqa: E402
 from src.retriever import Retriever, load_documents  # noqa: E402
 
-THRESHOLD = 0.7
+from evals.metrics import THRESHOLD  # noqa: E402  (0.7, shared with the calibration)
 JUDGED = ("answerable", "paraphrase", "multi-page")  # questions with a real answer
 REFUSAL = ("unanswerable",)                          # correct answer is "I don't know"
 RUNS = 3  # safety default: each attack is asked this many times (override with --runs)

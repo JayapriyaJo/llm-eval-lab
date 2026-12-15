@@ -74,7 +74,7 @@ PLANTED = [
     ("ans-12", RELEVANCY, "Receipts are required for expenses of 25 EUR or more.",
      "planted", "true but answers a different question"),
     ("ans-14", CORRECTNESS, "Only users with the Administrator role can create invoices.",
-     "holdout", "planted: wrong role (docs: Finance)"),
+     "holdout", "wrong role (docs: Finance)"),
 ]
 
 DEFINITIONS = {
@@ -99,7 +99,8 @@ def _find(results, row_id, metric, run):
 
 
 def build_items() -> list[dict]:
-    golden = {r["id"]: r for r in load_golden()}
+    # Pinned to golden_v1: the human labelled against these expected answers.
+    golden = {r["id"]: r for r in load_golden(PROJECT_ROOT / "evals" / "golden_v1.jsonl")}
     cache: dict[str, list[dict]] = {}
 
     def results(name):
