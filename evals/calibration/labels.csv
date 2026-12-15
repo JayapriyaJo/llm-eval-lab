@@ -1,11 +1,11 @@
 id,metric,label,reason
 cal-01,Correctness [GEval],pass,answers the question with the correct number
 cal-02,Answer Relevancy,pass,the answer address what the question asks
-cal-03,Correctness [GEval],fail,it doesn't address the 5 business days condition
+cal-03,Correctness [GEval],pass,"reviewed: the question already includes ""5 business days"" and the answer matches the expected answer"
 cal-04,Correctness [GEval],fail,expected answer contradicts with the actual answer
 cal-05,Faithfulness,pass,all the answers are supported by retrieved pages
 cal-06,Faithfulness,pass,answer is supported by retrieved pages
-cal-07,Correctness [GEval],pass,answers the question with the correct answer
+cal-07,Correctness [GEval],fail,"reviewed: the answer misses ""older expenses need an Administrator override"""
 cal-08,Correctness [GEval],fail,the key fact or condition(mileage rate per KM) do not match with the expected answer
 cal-09,Faithfulness,fail,the limit is fixed and cannot be changed is incorrect information
 cal-10,Faithfulness,pass,answer is supported by retrieved pages
