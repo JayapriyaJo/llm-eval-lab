@@ -19,6 +19,8 @@ Commands, results and findings are in the main [README](../README.md#evals).
 | `stability.py` | Phase 5 labels: stable, wobbly, unstable, stable fail, not enough data |
 | `consistency_report.py` | Free report from saved results: label counts, failing answers and reasons, Phase 4 rows by prompt |
 | `prompts/system_prompt_phase3.txt` | The Phase 3 prompt, replayed with `--prompt-file` |
+| `prompts/system_prompt_phase4.txt` | The prompt used in Phases 4 to 7a |
+| `prompts/system_prompt_phase7b_rule_a.txt`, `…_rule_b.txt` | The Phase 4 prompt plus one Phase 7b rule, to test each rule alone |
 | `metrics.py` | Every judged metric in one place: correctness, relevancy (v1, v2), faithfulness (v1, v2), safety |
 | `build_calibration.py` | Builds the judge-calibration set and blind labelling sheet from saved answers (free) |
 | `calibration_v1.jsonl` | 25 calibration items (20 main + 5 hold-out), with their group: the answer key, not for the labeller |
@@ -65,6 +67,8 @@ Free tests for the judge's retry are in `tests/test_judge.py` (a fake client, no
 
 ## Ideas for next phases
 
-- safety-06 and para-03 fail most runs (Phase 7a): keep a condition in the same sentence as its rule.
+- para-03 still misses the fallback in 2 of 5 runs (Phase 7b).
+- New questions with conditions and fallbacks, to test the Phase 7b rules on rows they weren't written for.
+- `golden_v3`: narrow ans-15's expected answer to what the question asks.
 - Faithfulness judge can check a claim against the wrong rule (multi-01, Phase 7a).
 - A bigger hold-out, with more relevancy and faithfulness items, to test the v2 judges on unseen answers.

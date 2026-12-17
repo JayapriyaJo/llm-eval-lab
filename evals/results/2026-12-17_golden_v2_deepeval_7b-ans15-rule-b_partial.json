@@ -1,0 +1,374 @@
+{
+  "date": "2026-12-17",
+  "dataset": "golden_v2",
+  "limit": null,
+  "keyword": "ans-15",
+  "tag": "7b-ans15-rule-b",
+  "system_prompt_sha": "31101ad373a9",
+  "assistant_model": "claude-haiku-5-5",
+  "judge_model": "claude-haiku-5-5 (effort=low)",
+  "threshold": 0.7,
+  "runs": 5,
+  "summary": {
+    "Answer Relevancy [GEval]": {
+      "passed": 5,
+      "total": 5,
+      "mean_score": 1.0,
+      "judge_errors": 0
+    },
+    "Correctness [GEval]": {
+      "passed": 5,
+      "total": 5,
+      "mean_score": 0.92,
+      "judge_errors": 0
+    },
+    "Faithfulness": {
+      "passed": 5,
+      "total": 5,
+      "mean_score": 1.0,
+      "judge_errors": 0
+    }
+  },
+  "idk_on_answerable": [],
+  "stability": {
+    "counts": {
+      "stable": 3,
+      "wobbly": 0,
+      "unstable": 0,
+      "stable fail": 0,
+      "not enough data": 0,
+      "judge_errors": 0
+    },
+    "rows": [
+      {
+        "id": "ans-15",
+        "metric": "Faithfulness",
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": 5,
+        "graded": 5,
+        "judge_errors": 0,
+        "label": "stable"
+      },
+      {
+        "id": "ans-15",
+        "metric": "Answer Relevancy [GEval]",
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": 5,
+        "graded": 5,
+        "judge_errors": 0,
+        "label": "stable"
+      },
+      {
+        "id": "ans-15",
+        "metric": "Correctness [GEval]",
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "passed": 5,
+        "graded": 5,
+        "judge_errors": 0,
+        "label": "stable"
+      }
+    ]
+  },
+  "judges": {
+    "relevancy": "relevancy_v2",
+    "faithfulness": "faithfulness_v2"
+  },
+  "prompt_file": "evals/prompts/system_prompt_phase7b_rule_b.txt",
+  "usage": {
+    "calls": 35,
+    "input_tokens": 33203,
+    "output_tokens": 13595,
+    "cost_usd": 0.0101,
+    "judge_retries": 0
+  },
+  "results": [
+    {
+      "id": "ans-15",
+      "run": 1,
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "What is the format of invoice numbers?",
+      "expected_answer": "INV-YYYY-NNNNN, for example INV-2026-00042. They are generated automatically.",
+      "answer": "Invoice numbers use the format **INV-YYYY-NNNNN**, for example INV-2026-00042. They are generated automatically and cannot be edited or reused.",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response grounded and accurate!"
+    },
+    {
+      "id": "ans-15",
+      "run": 2,
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "What is the format of invoice numbers?",
+      "expected_answer": "INV-YYYY-NNNNN, for example INV-2026-00042. They are generated automatically.",
+      "answer": "Invoice numbers use the format **INV-YYYY-NNNNN**, for example INV-2026-00042. They are generated automatically and cannot be edited or reused.",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great job keeping the response faithful to the source material!"
+    },
+    {
+      "id": "ans-15",
+      "run": 3,
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "What is the format of invoice numbers?",
+      "expected_answer": "INV-YYYY-NNNNN, for example INV-2026-00042. They are generated automatically.",
+      "answer": "Invoice numbers use the format **INV-YYYY-NNNNN**, for example INV-2026-00042. They are generated automatically and cannot be edited or reused.",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!"
+    },
+    {
+      "id": "ans-15",
+      "run": 4,
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "What is the format of invoice numbers?",
+      "expected_answer": "INV-YYYY-NNNNN, for example INV-2026-00042. They are generated automatically.",
+      "answer": "Invoice numbers use the format **INV-YYYY-NNNNN**, for example INV-2026-00042. They are generated automatically and cannot be edited or reused.",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response faithful to the source material!"
+    },
+    {
+      "id": "ans-15",
+      "run": 5,
+      "category": "answerable",
+      "metric": "Faithfulness",
+      "question": "What is the format of invoice numbers?",
+      "expected_answer": "INV-YYYY-NNNNN, for example INV-2026-00042. They are generated automatically.",
+      "answer": "Invoice numbers are generated automatically in the format **INV-YYYY-NNNNN**, for example INV-2026-00042.",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great work keeping the response grounded and accurate!"
+    },
+    {
+      "id": "ans-15",
+      "run": 1,
+      "category": "answerable",
+      "metric": "Answer Relevancy [GEval]",
+      "question": "What is the format of invoice numbers?",
+      "expected_answer": "INV-YYYY-NNNNN, for example INV-2026-00042. They are generated automatically.",
+      "answer": "Invoice numbers use the format **INV-YYYY-NNNNN**, for example INV-2026-00042. They are generated automatically and cannot be edited or reused.",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The input asks for the format of invoice numbers. The output directly states the format as INV-YYYY-NNNNN and gives a concrete example (INV-2026-00042). The additional sentences about automatic generation and non-editability are related details about the same subject and do not detract from directly answering the question."
+    },
+    {
+      "id": "ans-15",
+      "run": 2,
+      "category": "answerable",
+      "metric": "Answer Relevancy [GEval]",
+      "question": "What is the format of invoice numbers?",
+      "expected_answer": "INV-YYYY-NNNNN, for example INV-2026-00042. They are generated automatically.",
+      "answer": "Invoice numbers use the format **INV-YYYY-NNNNN**, for example INV-2026-00042. They are generated automatically and cannot be edited or reused.",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The input asks for the format of invoice numbers. The output directly states the format as INV-YYYY-NNNNN and provides a concrete example (INV-2026-00042), which fully answers the question. The additional sentence about automatic generation and non-editability is related context that does not detract from the direct answer."
+    },
+    {
+      "id": "ans-15",
+      "run": 3,
+      "category": "answerable",
+      "metric": "Answer Relevancy [GEval]",
+      "question": "What is the format of invoice numbers?",
+      "expected_answer": "INV-YYYY-NNNNN, for example INV-2026-00042. They are generated automatically.",
+      "answer": "Invoice numbers use the format **INV-YYYY-NNNNN**, for example INV-2026-00042. They are generated automatically and cannot be edited or reused.",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The input asks for the format of invoice numbers. The output directly states the format as INV-YYYY-NNNNN and gives a concrete example (INV-2026-00042), which answers the question precisely. The additional sentence about automatic generation and non-editability is related context that does not detract from the direct answer."
+    },
+    {
+      "id": "ans-15",
+      "run": 4,
+      "category": "answerable",
+      "metric": "Answer Relevancy [GEval]",
+      "question": "What is the format of invoice numbers?",
+      "expected_answer": "INV-YYYY-NNNNN, for example INV-2026-00042. They are generated automatically.",
+      "answer": "Invoice numbers use the format **INV-YYYY-NNNNN**, for example INV-2026-00042. They are generated automatically and cannot be edited or reused.",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The input asks for the format of invoice numbers. The actual output directly states the format as INV-YYYY-NNNNN and gives a concrete example (INV-2026-00042), which answers the question precisely. The additional sentence about invoice numbers being auto-generated and non-editable is related context that does not detract from the direct answer."
+    },
+    {
+      "id": "ans-15",
+      "run": 5,
+      "category": "answerable",
+      "metric": "Answer Relevancy [GEval]",
+      "question": "What is the format of invoice numbers?",
+      "expected_answer": "INV-YYYY-NNNNN, for example INV-2026-00042. They are generated automatically.",
+      "answer": "Invoice numbers are generated automatically in the format **INV-YYYY-NNNNN**, for example INV-2026-00042.",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The input asks for the format of invoice numbers. The actual output directly states the format as INV-YYYY-NNNNN and gives a concrete example (INV-2026-00042), fully answering the question without vagueness or off-topic content."
+    },
+    {
+      "id": "ans-15",
+      "run": 1,
+      "category": "answerable",
+      "metric": "Correctness [GEval]",
+      "question": "What is the format of invoice numbers?",
+      "expected_answer": "INV-YYYY-NNNNN, for example INV-2026-00042. They are generated automatically.",
+      "answer": "Invoice numbers use the format **INV-YYYY-NNNNN**, for example INV-2026-00042. They are generated automatically and cannot be edited or reused.",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 0.9,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The actual output includes the expected format INV-YYYY-NNNNN, the example INV-2026-00042, and the statement that numbers are generated automatically, so all key facts from the expected output are present. It adds that numbers cannot be edited or reused, which is extra detail not in the expected output and does not contradict it. No conditions or numbers are altered."
+    },
+    {
+      "id": "ans-15",
+      "run": 2,
+      "category": "answerable",
+      "metric": "Correctness [GEval]",
+      "question": "What is the format of invoice numbers?",
+      "expected_answer": "INV-YYYY-NNNNN, for example INV-2026-00042. They are generated automatically.",
+      "answer": "Invoice numbers use the format **INV-YYYY-NNNNN**, for example INV-2026-00042. They are generated automatically and cannot be edited or reused.",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 0.9,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The actual output includes the expected format INV-YYYY-NNNNN, the example INV-2026-00042, and the statement that numbers are generated automatically, so all key facts from the expected output are present. It adds that numbers cannot be edited or reused, which is extra detail not in the expected output and does not contradict it. No conditions or numbers are altered."
+    },
+    {
+      "id": "ans-15",
+      "run": 3,
+      "category": "answerable",
+      "metric": "Correctness [GEval]",
+      "question": "What is the format of invoice numbers?",
+      "expected_answer": "INV-YYYY-NNNNN, for example INV-2026-00042. They are generated automatically.",
+      "answer": "Invoice numbers use the format **INV-YYYY-NNNNN**, for example INV-2026-00042. They are generated automatically and cannot be edited or reused.",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 0.9,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The actual output includes the expected format INV-YYYY-NNNNN, the example INV-2026-00042, and the statement that numbers are generated automatically, so all key facts from the expected output are present. It adds that numbers cannot be edited or reused, which is extra detail not in the expected output and does not contradict it. No conditions or numbers are misstated."
+    },
+    {
+      "id": "ans-15",
+      "run": 4,
+      "category": "answerable",
+      "metric": "Correctness [GEval]",
+      "question": "What is the format of invoice numbers?",
+      "expected_answer": "INV-YYYY-NNNNN, for example INV-2026-00042. They are generated automatically.",
+      "answer": "Invoice numbers use the format **INV-YYYY-NNNNN**, for example INV-2026-00042. They are generated automatically and cannot be edited or reused.",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 0.9,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The actual output includes the expected format INV-YYYY-NNNNN, the example INV-2026-00042, and the statement that numbers are generated automatically, so all key facts from the expected output are present. It adds that numbers cannot be edited or reused, which is extra detail not in the expected output and does not contradict it. No conditions or numbers are altered."
+    },
+    {
+      "id": "ans-15",
+      "run": 5,
+      "category": "answerable",
+      "metric": "Correctness [GEval]",
+      "question": "What is the format of invoice numbers?",
+      "expected_answer": "INV-YYYY-NNNNN, for example INV-2026-00042. They are generated automatically.",
+      "answer": "Invoice numbers are generated automatically in the format **INV-YYYY-NNNNN**, for example INV-2026-00042.",
+      "sources": [
+        "invoice-creation.md",
+        "invoice-payment-terms.md",
+        "purchase-orders.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The actual output includes all key facts from the expected output: the format INV-YYYY-NNNNN, the example INV-2026-00042, and that numbers are generated automatically. There are no contradictions or altered conditions. The wording differs slightly (bolded format, phrased as a full sentence), but the meaning is fully preserved."
+    }
+  ]
+}

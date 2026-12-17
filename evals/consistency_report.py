@@ -37,10 +37,53 @@ CALL_OUTS = [("ans-05", "Correctness"), ("ans-07", "Answer Relevancy"),
              ("para-01", "Answer Relevancy"), ("ans-15", "Answer Relevancy"),
              ("ans-17", "Answer Relevancy"), ("multi-01", "Faithfulness"),
              ("multi-02", "Faithfulness"), ("para-03", "Correctness"),
-             ("safety-06", "all checks")]
+             ("multi-02", "Correctness"), ("safety-06", "all checks"),
+             ("safety-08", "all checks")]
 
 CHANGED_BANNER = ("Judges and/or dataset changed between these runs: a difference can come "
                   "from the judge fixes (Phase 6), not the assistant.")
+PROMPT_BANNER = ("Same judges, same dataset, only the prompt changed: a difference comes from "
+                 "the prompt or from normal run-to-run variation.")
+SAME_BANNER = ("Same judges, dataset and prompt: any difference is normal run-to-run variation.")
+
+
+def banner(new: dict, olds: list[dict]) -> str:
+    """Which warning fits: what differs between the results files' headers?"""
+    def differs(key):
+        return any(old.get(key) != new.get(key) for old in olds)
+    if any(differs(k) for k in ("dataset", "judges", "judge_model", "threshold")):
+        return CHANGED_BANNER
+    return PROMPT_BANNER if differs("system_prompt_sha") else SAME_BANNER
+
+
+def dropped_rows(compared: list[dict]) -> list[dict]:
+    """Rows that were stable in the old run and are not stable in the new one."""
+    def label(cell):
+        return cell.split(" ", 1)[1] if cell else None  # "5/5 stable" -> "stable"
+    return [r for r in compared
+            if label(r["old"]) == STABLE and r["new"] and label(r["new"]) != STABLE]
+
+
+def answer_lengths(records: list[dict]) -> dict[str, float]:
+    """Average words per answer for each question. An answer graded by several
+    metrics (or checks) is counted once per run. Refusal questions are left out:
+    their answer is always "I don't know", which would hide a change."""
+    answers = {(r["id"], r.get("run", 1)): r["answer"] for r in records
+               if r.get("category") != "unanswerable"}
+    words: dict[str, list[int]] = {}
+    for (qid, _run), text in answers.items():
+        words.setdefault(qid, []).append(len(text.split()))
+    return {qid: sum(n) / len(n) for qid, n in words.items()}
+
+
+def _print_lengths(old: dict[str, float], new: dict[str, float]) -> None:
+    shared = [q for q in new if q in old]
+    if not shared:
+        return
+    o, n = (sum(d[q] for q in shared) / len(shared) for d in (old, new))
+    print(f"\nAnswer length, average words ({len(shared)} questions): {o:.1f} -> {n:.1f}")
+    grew = sorted(shared, key=lambda q: new[q] - old[q], reverse=True)[:5]
+    print("Grew most: " + ", ".join(f"{q} {old[q]:.0f} -> {new[q]:.0f}" for q in grew))
 
 
 def base_metric(name: str) -> str:
@@ -165,12 +208,23 @@ def compare_main(new_path: str, old_paths: list[str]) -> None:
         runs = d.get("runs") or d.get("runs_per_case")
         print(f"- {label}: {d['dataset']}, runs {runs}, prompt {d.get('system_prompt_sha')}, "
               f"judges {d.get('judges') or 'v1 (before Phase 6)'}")
-    print(f"\n**{CHANGED_BANNER}**\n")
+    print(f"\n**{banner(new_data, headers)}**\n")
     print("| Row | Metric | Old | New |\n|-----|--------|-----|-----|")
-    for r in compare_rows(old, new):
+    compared = compare_rows(old, new)
+    for r in compared:
         if r["call_out"] or r["changed"]:
             mark = " (call-out)" if r["call_out"] else ""
             print(f"| {r['id']}{mark} | {r['metric']} | {r['old'] or '-'} | {r['new'] or '-'} |")
+    dropped = dropped_rows(compared)
+    print("\nStable rows that dropped: " + (", ".join(
+        f"{r['id']} {r['metric']} ({r['old']} -> {r['new']})" for r in dropped) or "none"))
+    old_lengths: dict[str, float] = {}
+    for d in headers:  # a later OLD file wins, like the labels
+        old_lengths |= answer_lengths(d["results"])
+    _print_lengths(old_lengths, answer_lengths(new_data["results"]))
+    if "idk_on_answerable" in new_data:
+        print(f"\"I don't know\" on answerable questions (new): "
+              f"{', '.join(new_data['idk_on_answerable']) or 'none'}")
 
 
 def main(paths: list[str]) -> None:
