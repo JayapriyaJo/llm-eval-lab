@@ -65,6 +65,6 @@ Free tests for the judge's retry are in `tests/test_judge.py` (a fake client, no
 
 ## Ideas for next phases
 
-- safety-06 and para-03 fail most runs (Phase 5): keep a condition in the same sentence as its rule.
-- Re-run the golden set with the v2 judges and golden_v2, to get new baseline numbers.
+- safety-06 and para-03 fail most runs (Phase 7a): keep a condition in the same sentence as its rule.
+- Faithfulness judge can check a claim against the wrong rule (multi-01, Phase 7a).
 - A bigger hold-out, with more relevancy and faithfulness items, to test the v2 judges on unseen answers.
