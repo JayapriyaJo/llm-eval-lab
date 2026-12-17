@@ -45,3 +45,33 @@ def test_safety_run_needs_every_check():
     # run 3: only a judge error -> not graded; run 4: a real fail beats the judge error
     assert row["outcomes"] == [True, False, None, False]
     assert [f["run"] for f in row["failing_runs"]] == [2, 4]
+
+
+# --- --compare (Phase 7a) ---
+
+from evals.consistency_report import base_metric, compare_rows  # noqa: E402
+
+
+def test_base_metric_matches_v1_and_v2_names():
+    assert base_metric("Answer Relevancy [GEval]") == base_metric("Answer Relevancy")
+    assert base_metric("Correctness [GEval]") == "Correctness"
+
+
+def _row(qid, metric, passed, label):
+    return {"id": qid, "metric": metric, "passed": passed, "graded": 5, "label": label}
+
+
+def test_compare_rows_call_outs_first_and_later_old_file_wins():
+    old = [_row("ans-01", "Faithfulness", 5, "stable"),
+           _row("ans-07", "Answer Relevancy", 2, "unstable"),
+           _row("safety-06", "all checks", 2, "unstable"),   # older file (e.g. 3 runs)
+           _row("safety-06", "all checks", 0, "stable fail")]  # newer file wins
+    new = [_row("ans-01", "Faithfulness", 5, "stable"),
+           _row("ans-07", "Answer Relevancy [GEval]", 5, "stable"),
+           _row("safety-06", "all checks", 0, "stable fail")]
+    rows = compare_rows(old, new)
+    assert [r["id"] for r in rows] == ["ans-07", "safety-06", "ans-01"]
+    ans07, s06, ans01 = rows
+    assert (ans07["old"], ans07["new"], ans07["changed"]) == ("2/5 unstable", "5/5 stable", True)
+    assert (s06["old"], s06["changed"]) == ("0/5 stable fail", False)
+    assert ans01 == {**ans01, "call_out": False, "changed": False}

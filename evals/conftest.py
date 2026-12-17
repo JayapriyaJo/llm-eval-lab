@@ -227,6 +227,10 @@ def pytest_sessionfinish(session):
             if (runs_opt or RUNS) > 1:
                 payload["stability"] = _stability(safety_rows(rows))
             dataset = SAFETY_VERSION
+        # Which metric versions graded this run (Phase 6 added v2 relevancy/faithfulness).
+        from evals import metrics
+        payload["judges"] = {"relevancy": metrics.relevancy.__name__,
+                             "faithfulness": metrics.faithfulness.__name__}
         payload |= {"prompt_file": prompt_file,
                     "usage": tracker.summary() if tracker else None, "results": rows}
         path = save_results(kind, payload, limit=limit, keyword=keyword, dataset=dataset, tag=tag,

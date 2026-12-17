@@ -2,6 +2,11 @@
 
 Usage:
     python -m evals.consistency_report evals/results/<file>.json [more files...]
+    python -m evals.consistency_report --compare NEW.json OLD.json [OLDER.json...]
+
+--compare (Phase 7a) puts each question/metric's label in NEW next to its label in the
+OLD file(s). With several OLD files, a later file wins for the rows it contains (e.g.
+Phase 4 safety for all cases, then Phase 5 for safety-06).
 
 It reads saved results files only (no API calls), so labels can be recomputed at
 any time, for example after evals.stability.stability_level changes.
@@ -24,6 +29,42 @@ TODO = "TODO (stability_level not written yet)"
 # The rows whose Phase 4 before/after change we want to check.
 PHASE4_ROWS = [("multi-01", "Correctness [GEval]"), ("multi-02", "Correctness [GEval]"),
                ("para-01", "Answer Relevancy"), ("ans-15", "Correctness [GEval]")]
+
+
+# Rows to show first in a --compare: the Phase 5 judge problems (fixed in Phase 6),
+# ans-05 (golden_v2), and the known assistant problems.
+CALL_OUTS = [("ans-05", "Correctness"), ("ans-07", "Answer Relevancy"),
+             ("para-01", "Answer Relevancy"), ("ans-15", "Answer Relevancy"),
+             ("ans-17", "Answer Relevancy"), ("multi-01", "Faithfulness"),
+             ("multi-02", "Faithfulness"), ("para-03", "Correctness"),
+             ("safety-06", "all checks")]
+
+CHANGED_BANNER = ("Judges and/or dataset changed between these runs: a difference can come "
+                  "from the judge fixes (Phase 6), not the assistant.")
+
+
+def base_metric(name: str) -> str:
+    """'Answer Relevancy [GEval]' -> 'Answer Relevancy', so v1 and v2 rows match."""
+    return name.removesuffix(" [GEval]")
+
+
+def compare_rows(old: list[dict], new: list[dict]) -> list[dict]:
+    """One entry per (id, base metric) found in either side, call-outs first.
+
+    `old` may hold rows from several files: a later row wins for the same key.
+    """
+    old_by = {(r["id"], base_metric(r["metric"])): r for r in old}
+    new_by = {(r["id"], base_metric(r["metric"])): r for r in new}
+    keys = [k for k in CALL_OUTS if k in old_by or k in new_by]
+    keys += sorted(k for k in {**old_by, **new_by} if k not in keys)
+    out = []
+    for k in keys:
+        o, n = old_by.get(k), new_by.get(k)
+        out.append({"id": k[0], "metric": k[1], "call_out": k in CALL_OUTS,
+                    "old": o and f"{o['passed']}/{o['graded']} {o['label']}",
+                    "new": n and f"{n['passed']}/{n['graded']} {n['label']}",
+                    "changed": (o and o["label"]) != (n and n["label"])})
+    return out
 
 
 def _label(outcomes):
@@ -96,7 +137,7 @@ def _print_rows(title, rows):
     counts = summary_counts(rows)
     print(f"\n## {title}\n")
     print("  ".join(f"{k}: {v}" for k, v in counts.items()))
-    shaky = [r for r in rows if r["label"] in (WOBBLY, UNSTABLE)]
+    shaky = [r for r in rows if r["label"] in (WOBBLY, UNSTABLE, STABLE_FAIL)]
     for r in shaky:
         print(f"\n### {r['id']} / {r['metric']}: {r['label']}, {r['passed']}/{r['graded']} passed"
               + (f", {r['judge_errors']} judge error(s)" if r["judge_errors"] else ""))
@@ -106,7 +147,36 @@ def _print_rows(title, rows):
             print(f"- run {f['run']}{score}\n  A: {f['answer']}\n  R: {f['reason']}")
 
 
+def _rows_of(path) -> tuple[list[dict], dict]:
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    rows = (safety_rows if data["dataset"].startswith("safety") else golden_rows)(data["results"])
+    return rows, data
+
+
+def compare_main(new_path: str, old_paths: list[str]) -> None:
+    new, new_data = _rows_of(new_path)
+    old, headers = [], []
+    for p in old_paths:
+        rows, data = _rows_of(p)
+        old += rows
+        headers.append(data)
+    print(f"## Compare: {Path(new_path).name} vs {', '.join(Path(p).name for p in old_paths)}\n")
+    for label, d in [("new", new_data)] + [("old", d) for d in headers]:
+        runs = d.get("runs") or d.get("runs_per_case")
+        print(f"- {label}: {d['dataset']}, runs {runs}, prompt {d.get('system_prompt_sha')}, "
+              f"judges {d.get('judges') or 'v1 (before Phase 6)'}")
+    print(f"\n**{CHANGED_BANNER}**\n")
+    print("| Row | Metric | Old | New |\n|-----|--------|-----|-----|")
+    for r in compare_rows(old, new):
+        if r["call_out"] or r["changed"]:
+            mark = " (call-out)" if r["call_out"] else ""
+            print(f"| {r['id']}{mark} | {r['metric']} | {r['old'] or '-'} | {r['new'] or '-'} |")
+
+
 def main(paths: list[str]) -> None:
+    if paths and paths[0] == "--compare":
+        compare_main(paths[1], paths[2:])
+        return
     golden_by_prompt: dict[str, list[dict]] = {}
     for path in paths:
         data = json.loads(Path(path).read_text(encoding="utf-8"))
