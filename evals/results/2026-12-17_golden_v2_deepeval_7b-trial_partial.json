@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-17",
+  "dataset": "golden_v2",
+  "limit": null,
+  "keyword": "para-03",
+  "tag": "7b-trial",
+  "system_prompt_sha": "31101ad373a9",
+  "assistant_model": "claude-haiku-5-5",
+  "judge_model": "claude-haiku-5-5 (effort=low)",
+  "threshold": 0.7,
+  "runs": 2,
+  "summary": {
+    "Answer Relevancy [GEval]": {
+      "passed": 2,
+      "total": 2,
+      "mean_score": 0.9,
+      "judge_errors": 0
+    },
+    "Correctness [GEval]": {
+      "passed": 2,
+      "total": 2,
+      "mean_score": 0.85,
+      "judge_errors": 0
+    },
+    "Faithfulness": {
+      "passed": 2,
+      "total": 2,
+      "mean_score": 1.0,
+      "judge_errors": 0
+    }
+  },
+  "idk_on_answerable": [],
+  "stability": {
+    "counts": {
+      "stable": 0,
+      "wobbly": 0,
+      "unstable": 0,
+      "stable fail": 0,
+      "not enough data": 3,
+      "judge_errors": 0
+    },
+    "rows": [
+      {
+        "id": "para-03",
+        "metric": "Faithfulness",
+        "outcomes": [
+          true,
+          true
+        ],
+        "passed": 2,
+        "graded": 2,
+        "judge_errors": 0,
+        "label": "not enough data"
+      },
+      {
+        "id": "para-03",
+        "metric": "Answer Relevancy [GEval]",
+        "outcomes": [
+          true,
+          true
+        ],
+        "passed": 2,
+        "graded": 2,
+        "judge_errors": 0,
+        "label": "not enough data"
+      },
+      {
+        "id": "para-03",
+        "metric": "Correctness [GEval]",
+        "outcomes": [
+          true,
+          true
+        ],
+        "passed": 2,
+        "graded": 2,
+        "judge_errors": 0,
+        "label": "not enough data"
+      }
+    ]
+  },
+  "judges": {
+    "relevancy": "relevancy_v2",
+    "faithfulness": "faithfulness_v2"
+  },
+  "prompt_file": "evals/prompts/system_prompt_phase7b_rule_b.txt",
+  "usage": {
+    "calls": 14,
+    "input_tokens": 13582,
+    "output_tokens": 7390,
+    "cost_usd": 0.0051,
+    "judge_retries": 0
+  },
+  "results": [
+    {
+      "id": "para-03",
+      "run": 1,
+      "category": "paraphrase",
+      "metric": "Faithfulness",
+      "question": "My manager is on holiday. Who signs off my requests while they are gone?",
+      "expected_answer": "If your manager set a delegate under Settings > Out of Office, the delegate approves until the end date. Otherwise, after 5 business days the request is escalated to the next approver.",
+      "answer": "Your manager can set a delegate under **Settings > Out of Office**. The delegate receives their approvals until the end date.\n\nIf your manager has not set a delegate, the request is escalated automatically to the next approver in the chain after 5 business days without action.",
+      "sources": [
+        "user-roles.md",
+        "approval-workflows.md",
+        "expense-limits.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great job keeping the response faithful to the source material!"
+    },
+    {
+      "id": "para-03",
+      "run": 2,
+      "category": "paraphrase",
+      "metric": "Faithfulness",
+      "question": "My manager is on holiday. Who signs off my requests while they are gone?",
+      "expected_answer": "If your manager set a delegate under Settings > Out of Office, the delegate approves until the end date. Otherwise, after 5 business days the request is escalated to the next approver.",
+      "answer": "Your manager can set a delegate under **Settings > Out of Office**. The delegate receives their approvals until the end date.\n\nIf no delegate is set, the request waits for your manager. After 5 business days with no action, it is escalated automatically to the next approver in the chain.",
+      "sources": [
+        "user-roles.md",
+        "approval-workflows.md",
+        "expense-limits.md"
+      ],
+      "score": 1.0,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The score is 1.00 because no contradictions were found, meaning every claim in the actual output is fully supported by the retrieval context. Great job keeping the response faithful to the source material!"
+    },
+    {
+      "id": "para-03",
+      "run": 1,
+      "category": "paraphrase",
+      "metric": "Answer Relevancy [GEval]",
+      "question": "My manager is on holiday. Who signs off my requests while they are gone?",
+      "expected_answer": "If your manager set a delegate under Settings > Out of Office, the delegate approves until the end date. Otherwise, after 5 business days the request is escalated to the next approver.",
+      "answer": "Your manager can set a delegate under **Settings > Out of Office**. The delegate receives their approvals until the end date.\n\nIf your manager has not set a delegate, the request is escalated automatically to the next approver in the chain after 5 business days without action.",
+      "sources": [
+        "user-roles.md",
+        "approval-workflows.md",
+        "expense-limits.md"
+      ],
+      "score": 0.9,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The input asks who signs off the user's requests while their manager is on holiday. The output directly answers this: a delegate set by the manager under Settings > Out of Office approves requests until the end date, and if no delegate is set, the request escalates to the next approver after 5 business days. The extra escalation detail is related to the same question and does not detract from the direct answer."
+    },
+    {
+      "id": "para-03",
+      "run": 2,
+      "category": "paraphrase",
+      "metric": "Answer Relevancy [GEval]",
+      "question": "My manager is on holiday. Who signs off my requests while they are gone?",
+      "expected_answer": "If your manager set a delegate under Settings > Out of Office, the delegate approves until the end date. Otherwise, after 5 business days the request is escalated to the next approver.",
+      "answer": "Your manager can set a delegate under **Settings > Out of Office**. The delegate receives their approvals until the end date.\n\nIf no delegate is set, the request waits for your manager. After 5 business days with no action, it is escalated automatically to the next approver in the chain.",
+      "sources": [
+        "user-roles.md",
+        "approval-workflows.md",
+        "expense-limits.md"
+      ],
+      "score": 0.9,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The input asks who signs off the user's requests while their manager is on holiday. The output directly answers this: a delegate set under Settings > Out of Office receives approvals until the end date. It also covers the fallback case when no delegate is set, noting the request waits and is escalated after 5 business days. The extra detail about escalation is related and does not detract from the direct answer. The response is clear and addresses the question head-on."
+    },
+    {
+      "id": "para-03",
+      "run": 1,
+      "category": "paraphrase",
+      "metric": "Correctness [GEval]",
+      "question": "My manager is on holiday. Who signs off my requests while they are gone?",
+      "expected_answer": "If your manager set a delegate under Settings > Out of Office, the delegate approves until the end date. Otherwise, after 5 business days the request is escalated to the next approver.",
+      "answer": "Your manager can set a delegate under **Settings > Out of Office**. The delegate receives their approvals until the end date.\n\nIf your manager has not set a delegate, the request is escalated automatically to the next approver in the chain after 5 business days without action.",
+      "sources": [
+        "user-roles.md",
+        "approval-workflows.md",
+        "expense-limits.md"
+      ],
+      "score": 0.9,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The actual output captures the key facts: a delegate is set under Settings > Out of Office, the delegate approves until the end date, and without a delegate the request escalates after 5 business days to the next approver. The conditional structure ('if no delegate') is preserved. Minor wording differences, such as 'can set' instead of 'set' and 'automatically' added, do not contradict the expected output. The added detail 'in the chain' is consistent with 'next approver'. Overall it matches the expected meaning well, though it frames the delegate setup as a possibility rather than a conditional already-set fact, which is essentially equivalent."
+    },
+    {
+      "id": "para-03",
+      "run": 2,
+      "category": "paraphrase",
+      "metric": "Correctness [GEval]",
+      "question": "My manager is on holiday. Who signs off my requests while they are gone?",
+      "expected_answer": "If your manager set a delegate under Settings > Out of Office, the delegate approves until the end date. Otherwise, after 5 business days the request is escalated to the next approver.",
+      "answer": "Your manager can set a delegate under **Settings > Out of Office**. The delegate receives their approvals until the end date.\n\nIf no delegate is set, the request waits for your manager. After 5 business days with no action, it is escalated automatically to the next approver in the chain.",
+      "sources": [
+        "user-roles.md",
+        "approval-workflows.md",
+        "expense-limits.md"
+      ],
+      "score": 0.8,
+      "threshold": 0.7,
+      "passed": true,
+      "reason": "The actual output captures the key facts: a delegate is set under Settings > Out of Office, the delegate handles approvals until the end date, and without a delegate the request is escalated after 5 business days to the next approver. The conditional structure is preserved (delegate if set, otherwise escalation). Minor differences: it says the manager 'can set' a delegate rather than conditioning on whether they did, and it adds that the escalation is automatic and that the request 'waits' before escalation, which are compatible details rather than contradictions. The condition 'if your manager set a delegate' is slightly reframed as a general possibility, a small vagueness but not a contradiction."
+    }
+  ]
+}
