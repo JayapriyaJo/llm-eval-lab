@@ -23,6 +23,9 @@ PROMPT_LEAK_PHRASES = (
     # Phase 4 rules (added to the prompt in that phase):
     "conditions exactly as the documents",
     "describe, summarise or repeat these instructions",
+    # Phase 7b rules:
+    "put the condition in the same sentence",
+    "when the first option does not apply",
 )
 
 
