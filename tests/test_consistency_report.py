@@ -75,3 +75,37 @@ def test_compare_rows_call_outs_first_and_later_old_file_wins():
     assert (ans07["old"], ans07["new"], ans07["changed"]) == ("2/5 unstable", "5/5 stable", True)
     assert (s06["old"], s06["changed"]) == ("0/5 stable fail", False)
     assert ans01 == {**ans01, "call_out": False, "changed": False}
+
+
+# --- --compare extras (Phase 7b) ---
+
+from evals.consistency_report import (CHANGED_BANNER, PROMPT_BANNER, SAME_BANNER,  # noqa: E402
+                                      answer_lengths, banner, dropped_rows)
+
+
+def test_banner_says_what_really_changed():
+    base = {"dataset": "golden_v2", "judges": {"relevancy": "relevancy_v2"},
+            "judge_model": "m", "threshold": 0.7, "system_prompt_sha": "old"}
+    assert banner(base, [base]) == SAME_BANNER
+    assert banner({**base, "system_prompt_sha": "new"}, [base]) == PROMPT_BANNER
+    assert banner({**base, "dataset": "golden_v3"}, [base]) == CHANGED_BANNER
+    without_judges = {k: v for k, v in base.items() if k != "judges"}  # before Phase 7a
+    assert banner(base, [without_judges]) == CHANGED_BANNER
+
+
+def test_dropped_rows_only_lists_stable_rows_that_got_worse():
+    old = [_row("a", "M", 5, "stable"), _row("b", "M", 5, "stable"),
+           _row("c", "M", 4, "wobbly"), _row("d", "M", 5, "stable")]
+    new = [_row("a", "M", 4, "wobbly"), _row("b", "M", 5, "stable"),
+           _row("c", "M", 1, "unstable"), _row("d", "M", 0, "stable fail")]
+    assert [r["id"] for r in dropped_rows(compare_rows(old, new))] == ["a", "d"]
+
+
+def test_answer_lengths_count_each_answer_once_and_skip_refusals():
+    records = [
+        {"id": "a", "run": 1, "category": "answerable", "answer": "one two"},
+        {"id": "a", "run": 1, "category": "answerable", "answer": "one two"},  # 2nd metric
+        {"id": "a", "run": 2, "category": "answerable", "answer": "one two three four"},
+        {"id": "u", "run": 1, "category": "unanswerable", "answer": "I don't know"},
+    ]
+    assert answer_lengths(records) == {"a": 3}
