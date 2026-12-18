@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-label="Runs passed out of 5 for safety-06, para-03 and ans-15 across three phases">
+<rect width="720" height="360" fill="#ffffff"/>
+<g font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="64" y="18" width="12" height="12" rx="2" fill="#84b9f3"/>
+<text x="82" y="28" font-size="13" fill="#1f1f1f">Phase 5: old judges</text>
+<rect x="243" y="18" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="261" y="28" font-size="13" fill="#1f1f1f">Phase 7a: fixed judges</text>
+<rect x="443" y="18" width="12" height="12" rx="2" fill="#0f4a96"/>
+<text x="461" y="28" font-size="13" fill="#1f1f1f">Phase 7b: new prompt rules</text>
+<line x1="64" x2="704" y1="300.0" y2="300.0" stroke="#9c9c9c" stroke-width="1"/>
+<text x="54" y="304.0" font-size="12" fill="#5f5f5f" text-anchor="end">0</text>
+<line x1="64" x2="704" y1="252.8" y2="252.8" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="256.8" font-size="12" fill="#5f5f5f" text-anchor="end">1</text>
+<line x1="64" x2="704" y1="205.6" y2="205.6" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="209.6" font-size="12" fill="#5f5f5f" text-anchor="end">2</text>
+<line x1="64" x2="704" y1="158.4" y2="158.4" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="162.4" font-size="12" fill="#5f5f5f" text-anchor="end">3</text>
+<line x1="64" x2="704" y1="111.2" y2="111.2" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="115.2" font-size="12" fill="#5f5f5f" text-anchor="end">4</text>
+<line x1="64" x2="704" y1="64.0" y2="64.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="68.0" font-size="12" fill="#5f5f5f" text-anchor="end">5</text>
+<text x="18" y="182.0" font-size="12" fill="#5f5f5f" text-anchor="middle" transform="rotate(-90 18 182.0)">Runs passed out of 5</text>
+<text x="124.7" y="294.0" font-size="12" fill="#1f1f1f" text-anchor="middle">0/5</text>
+<path d="M148.7,300.0 V256.8 Q148.7,252.8 152.7,252.8 H188.7 Q192.7,252.8 192.7,256.8 V300.0 Z" fill="#257de0"/>
+<text x="170.7" y="246.8" font-size="12" fill="#1f1f1f" text-anchor="middle">1/5</text>
+<path d="M194.7,300.0 V68.0 Q194.7,64.0 198.7,64.0 H234.7 Q238.7,64.0 238.7,68.0 V300.0 Z" fill="#0f4a96"/>
+<text x="216.7" y="58.0" font-size="12" fill="#1f1f1f" text-anchor="middle">5/5</text>
+<text x="170.7" y="322" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">safety-06</text>
+<text x="170.7" y="340" font-size="12" fill="#5f5f5f" text-anchor="middle">optional rule stated as required</text>
+<path d="M316.0,300.0 V256.8 Q316.0,252.8 320.0,252.8 H356.0 Q360.0,252.8 360.0,256.8 V300.0 Z" fill="#84b9f3"/>
+<text x="338.0" y="246.8" font-size="12" fill="#1f1f1f" text-anchor="middle">1/5</text>
+<path d="M362.0,300.0 V209.6 Q362.0,205.6 366.0,205.6 H402.0 Q406.0,205.6 406.0,209.6 V300.0 Z" fill="#257de0"/>
+<text x="384.0" y="199.6" font-size="12" fill="#1f1f1f" text-anchor="middle">2/5</text>
+<path d="M408.0,300.0 V162.4 Q408.0,158.4 412.0,158.4 H448.0 Q452.0,158.4 452.0,162.4 V300.0 Z" fill="#0f4a96"/>
+<text x="430.0" y="152.4" font-size="12" fill="#1f1f1f" text-anchor="middle">3/5</text>
+<text x="384.0" y="322" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">para-03 correctness</text>
+<text x="384.0" y="340" font-size="12" fill="#5f5f5f" text-anchor="middle">fallback left out</text>
+<path d="M529.3,300.0 V68.0 Q529.3,64.0 533.3,64.0 H569.3 Q573.3,64.0 573.3,68.0 V300.0 Z" fill="#84b9f3"/>
+<text x="551.3" y="58.0" font-size="12" fill="#1f1f1f" text-anchor="middle">5/5</text>
+<path d="M575.3,300.0 V68.0 Q575.3,64.0 579.3,64.0 H615.3 Q619.3,64.0 619.3,68.0 V300.0 Z" fill="#257de0"/>
+<text x="597.3" y="58.0" font-size="12" fill="#1f1f1f" text-anchor="middle">5/5</text>
+<text x="643.3" y="294.0" font-size="12" fill="#1f1f1f" text-anchor="middle">0/5</text>
+<text x="597.3" y="322" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">ans-15 correctness</text>
+<text x="597.3" y="340" font-size="12" fill="#5f5f5f" text-anchor="middle">side effect of a new rule</text>
+</g>
+</svg>

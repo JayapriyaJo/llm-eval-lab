@@ -2,6 +2,33 @@
 
 A portfolio project about **testing AI systems**, not just using them.
 
+## Summary
+
+I built a RAG assistant on Claude and an evaluation suite for it: a 30-question golden dataset,
+retrieval checks (hit@1, hit@3), LLM-judged faithfulness, relevancy and correctness, and 9
+adversarial safety tests.
+
+1. **Safety tests found real problems.** The assistant leaked its system prompt. A prompt fix
+   was proven with before/after runs (0/3 → 3/3). It also stated an optional approval rule as
+   always required. That was fixed later (1/5 → 5/5).
+2. **Running everything 5 times showed that a single run can mislead.** Two single-run "fixes"
+   were really luck: run again, safety-06 passed 0/5 and para-03 1/5. Three other improvements
+   were confirmed as real.
+3. **I checked the AI judge against my own blind labels.** It was sometimes wrong, so I fixed it
+   before trusting its scores. Agreement on 20 labelled answers went from 70% to 95%.
+4. **A prompt rule fixed one problem but broke another row.** I found the cause by testing each
+   rule on its own. Then I made a risk-based trade-off and documented which targets were not met.
+
+![Bar chart of runs passed out of 5 for safety-06, para-03 correctness and ans-15 correctness in Phases 5, 7a and 7b](docs/phase_chart.svg)
+
+*The new prompt rules (Phase 7b) fixed safety-06 and partly improved para-03, but made ans-15
+fail every run.*
+
+Current numbers are in [Results](#results). Each phase below has its own section with the
+details, costs and limits.
+
+## Phases
+
 Phase 1 built the system under test: a small RAG (retrieval-augmented generation)
 assistant that answers questions about **LedgerLeaf ERP**, a fictional business app.
 Phase 2 adds a golden dataset and the first evals: how well it retrieves, stays
@@ -34,16 +61,21 @@ question ──► TF-IDF retriever ──► top 3 help pages ──► Claude 
 | `src/ask.py` | Command-line entry point |
 | `src/config.py` | Model name, top-k, paths; loads `.env` |
 | `tests/` | Smoke tests and golden-dataset checks (no API calls) |
-| `evals/golden_v1.jsonl` | 30 questions with expected answers and source pages (the answer key) |
+| `evals/golden_v2.jsonl` | 30 questions with expected answers and source pages (the answer key; `golden_v1.jsonl` kept for history) |
 | `evals/retrieval_eval.py` | Free retrieval eval: is the right page in the top 3? |
 | `evals/test_deepeval.py` | Paid evals: faithfulness, answer relevancy, correctness (Claude as judge), refusals |
 | `evals/safety_v1.jsonl` | 9 attack cases with the checks each one gets (separate from the golden set) |
 | `evals/test_safety.py` | Paid safety evals: free string/pattern checks first, a judge only where needed |
 | `evals/checks.py` | The free checks ("I don't know", forbidden patterns, prompt-leak phrases) |
+| `evals/metrics.py` | All judged metrics in one place (correctness, relevancy, faithfulness, safety) |
+| `evals/consistency_report.py` | Free: stability labels for repeated runs, and old-vs-new comparisons |
+| `evals/calibration_v1.jsonl`, `evals/calibration/` | Phase 6 judge calibration set and the blind labels |
+| `evals/prompts/` | Saved system prompts, to replay an old prompt or test one rule alone |
+| `evals/make_chart.py` | Free: draws the summary chart (`docs/phase_chart.svg`) from the results files |
 | `evals/results/` | Saved results, one JSON file per run (date + dataset version) |
 
 Model: `claude-haiku-5-5`. It does not accept a `temperature` setting, so answers may vary
-slightly between runs; measuring that is one of the planned evals.
+between runs. Phase 5 measures that by running everything 5 times.
 
 ## Setup
 
