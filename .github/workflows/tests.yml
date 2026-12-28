@@ -1,0 +1,41 @@
+# Continuous integration (CI): GitHub runs the free tests on a fresh machine
+# for every pull request and every push to main, and shows a green tick or a red cross.
+#
+# Only the free tests run. pytest.ini deselects the paid evals (marker `eval`),
+# and no API key is given to GitHub: this workflow uses no secrets at all.
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# The job only needs to read the code, so it gets no write access to the repo.
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    # This name is what you pick as a "required status check" in the repo settings.
+    name: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      # Same Python as the local .venv. `cache: pip` keeps downloaded packages
+      # between runs and starts fresh whenever requirements.txt changes.
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Plain pytest = free tests only (no API calls, no network, no key).
+      - name: pytest
+        run: pytest -q

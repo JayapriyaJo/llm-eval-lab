@@ -1,5 +1,7 @@
 # LLM Eval Lab
 
+[![tests](https://github.com/JayapriyaJo/llm-eval-lab/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/JayapriyaJo/llm-eval-lab/actions/workflows/tests.yml)
+
 A portfolio project about **testing AI systems**, not just using them.
 
 ## Summary
@@ -109,6 +111,9 @@ pytest -q
 Smoke tests check document loading, retrieval ranking, prompt construction, the golden
 dataset, and the safety dataset and its patterns. They need no API key and cost nothing: the paid evals are marked `eval`
 and skipped by default.
+
+The same `pytest -q` runs on GitHub Actions for every pull request and every push to `main`
+(the `tests` check and the badge at the top), with no API key.
 
 ## Evals
 

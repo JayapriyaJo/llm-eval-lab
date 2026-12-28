@@ -38,7 +38,9 @@ python -m evals.calibrate --judges v2 --items all  # paid: 25 items (~$0.011)
 python -m evals.calibration_report evals/results/<date>_calibration_v1_judge-v2_main.json   # free: agreement vs labels
 ```
 
-`tests/test_golden_checks.py` is a local, git-excluded practice file (see `.git/info/exclude`); if it doesn't parse, run the free tests by naming the tracked files instead of plain `pytest`.
+`tests/test_golden_checks.py` is the user's own hand-written check of the golden file; it is tracked and runs in CI like the other free tests. Don't rewrite it without asking.
+
+CI (`.github/workflows/tests.yml`): GitHub Actions runs plain `pytest -q` (free tests only) on Python 3.12 for every pull request and every push to `main`. The job is named `tests`, which is the required status check on `main`. It uses no secrets and no API key, so every free test must pass without `ANTHROPIC_API_KEY` and without network access. That includes `tests/test_make_chart.py`, which fails if `docs/phase_chart.svg` is out of date (fix: `python -m evals.make_chart`).
 
 `pytest.ini` sets `addopts = -m "not eval" -p no:deepeval`, so plain `pytest` never calls the API. Run the `--limit` trial and state the cost before any full paid run.
 
