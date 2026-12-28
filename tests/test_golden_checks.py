@@ -1,5 +1,5 @@
 
-GOLDEN_FILE = "evals/golden_v1.jsonl"
+GOLDEN_FILE = "evals/golden_v2.jsonl"
 
 REQUIRED_KEYS = (
     "id",
